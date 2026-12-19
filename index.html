@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Valenziano Electric">
+<meta name="application-name" content="Valenziano Electric">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFZElEQVR4nO3bO27USxTE4QIhZOEICSGHhLMGFoEslscirq4c3RV4DQ5vSIDkaCRERNCMmVf3/9WPc+rUL0XCE3yq0xj71buPO6hKvf3wafRHqNnr0R+AJzIZEA5VSDjqxDcbv378Lxwqm3BUiHI2IBzbY5UB4VCFhGNTxLMB4dgStwwIhyokHCujnw0IhyokHGuKMBsQjkXtH3f7f56CyIBwzG//uANw+zXQTzgIx7LizAaEY2b7xx2+/zv6U9SvIAPCoQoJx3QxZwPCMRmrjDkJR9AmZwPCUY51NubIgHCoQsKRLfhsQDhyXZFxd//+y88xn6Ze82VAOFQh4biSDkpKOFQ24ThPs/GScJwkGccJh8omHH/TbJwlHOStlgHheIl1NrYkHACvjC2zAeFQhYRDs5FNODjbLgPCwTobVQqNg1VGldlAcByU1ZKByDhYZ6NicXFQVnE2EBaHZmNOEXGskeHhB0jrzgZi4qCsugwExKGDMr9wOChrMRuIhkOzsahAOFhlNJoNhMJBWTsZiIODdTaaFgUHZU1nA0FwUM5GaxmIgINSRp/4cVDWYTZAj0OzsSVmHKwy+swGuHFQ1k0GiHGwzkbPaHFQ1nM2wIqDcjY6ywAlDkoZQyLEQVn/2QAfjiaz4eEHSFvEhoOyIbMBMhyUr41RMsCEg1LG2HhwUDZwNkCDg3I2xsoADQ7VIgYcmo1GucdBKcNI7nFQZmE2ALwZ/QE21W02nh9uOnyV1O3np25fq5xvHJ3qdraMfZ/e8VmhfG0YOSgprzgIZdzd2zkoKa842DJ2UFIucbDNxt39+y8/TR2UlEscqk/+cGg2uuUMh2T0zBkO1TNPODQbnfOEgyrzMuAIB9VsmPyuxmU+cFDJOGR8NuAFB1VOZgMucFDNxkGG/dmACxw8uZIB+zioZsNbpnFQyfA2GzCOgyc/j9Dj7OKgmo1DjmYDlnHw5PCgpIz+gPH+cQcAd/cNv0afWfJ5UFJGcdx+fnr74VO7v7/TrxocyXA3GzB7VprK6J9HGbCJo7WM54ebHjfF80FJWcTBkPODkjKHg+yguM4WDhIZFLMBazgYYpEBUzj6zEbb16j/R+hxhnCQ5X02YAcHw2uD6KCkTOAgk0GTCRzuO5XBMRuwgKPnbHT63ihL43G4j3Q2MByH+9cGrwyMxeFeBnuBzkr9Bwf1bGAgDvezwS4Do3CQyWAt0FlpF+VsYAgOzYaXoixHtdfohQzW2UB/HO5n4zRiGeiMw72MMAclFeWsVCjSQUn1w+F7NuLJQJDl0H/GrqsTDs2Gx3rgIJMRpxBnZX3XZASZDXTA4Xs2LoojA61xWJCx/jUa+KCkdFYyxT4oqYY4LMxGxaLJgJbjeuEPSqoVDsezoYNyqAkOOzIWv0a1GUfprEwXczbQAoed2VicDsppWo5DOigXVcbheDauFXk2UBeHNRkLXqOajWvprGRlBJ8NVMRhbTbmJhn56uDwKkMVi31WNBvFKuCwORvTr1HJmCrqcuifJzPaisPmbKxOs3HcJhxeZWg25sV5VkoPjrwMzcZZ63F4nY1MknEZ53Jk00FZ0kocLmdDB2Vha3BIRpAIz4p+bbpWi3FoNuK0DAeZDFWO8KzMT7NRbgEOstmQjMnYluPkNaqDsq25OPzNRlGGZmNOs3D4k1FMMmbGdlb+pINSo2kc/mZDB6VSEzh8yXh+uAGgzagV6VnJpNlYVAmHs9n49h+KsyEZS3v17uMu92e+cEwmHEvLLodkqOs4JEMh2oNULeoKDs2GSmk5VLZzHJoN9dIJDslQx+msqGx/cWg21Fl/cEiGukxnRWV7Dc2GyqTlUNl+A7fem3ffHXlHAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAFzElEQVR4nO3bPWocWRSG4U9mMEKODEYodNhrmEUYMcubRQyDolmB1uDQ4QQGRQ3GkYOS7Za6qvpW3d9zzvukDtTBy3cuUvvq5vYgVPb2w8feH6GWN70/gH+O6xEBIRMB1eV7fr5//UJA2On71y9igaryPT8TAqrFdz3T/IiAkImAqggyPyKgGuLUIwJCJgIqLNT8iICQ7rweEVBZvudnFgEV47ue2fkRAeU7Ph6O/3zu/Sm6IaAsx8eDpHd/HWLOjwioiLD1iIByHB8P+v/f3p+iMwLCmvX5EQHtFmF+LtYjAtonQj2JCAjzUuZHBLQD83OKgLZ5Xc/d/ftP37p9mmoS50cEhHPp9YiANuF4nSMgvLBpfkRA6SLMz9Z6RECJItSzDwHh2Y75EQGlYH5WEBCkvfMjAroowvzsrkcEtC5CPZkIKLqc+REBrYgwP5n1iICWRKinCAKKK39+RECzmJ90BJTB8peBisyPCOhchPkpVY8I6JUI9ZRFQOEUnB8R0KkI81O2HhEQMhHQM+ZnHwKSYtRTCQFFUWN+RECKMT+V6hEBIVP0gJifTKEDop58oQNCvrgBMT9FBA0oQj1tBA2ogOG/DNRgfhQzoAjz06YexQwIBYULiPkpK1ZA1FNcrIBQXKCAmJ8aAgWEGqIExPxUEiIg6qknRECox39AzE9VzgOintqcB4TaPAfE/DTgOSA04DaguvMzxpeBus+PvAbE8WrGZ0BoxmFAzE9LDgNyb5x65C+gCPMzFFcBRahnqPmRs4DQ3h+9P0Axjefn6eG62c/65d2fn9v/0HVXN7eH3p+hAP/H6+5+wHrECUMmDwExPx15CMi5geuRg4Ccz88Yf7VdYTsg5/VIGu8XP6/YDsi54edHpgNyPj939+8/fRt8fmQ6IM+M1CO7ATmfHztMBuS8HjvzI6MBeWaqHlkMyPn8WGMvIM+szY/MBeR5fiz81uecpYAi1GNrfmQrIPfM1SNDAUWYH4tsBBShHovzIysBuWW8HpkIyPP82GcgILfsz4/G/289x8eDJN3dt/hhLXfO8sP51OgBTV8HfvvhY+0f1OX/ecn4/MjECWtQT2sujtdk9IDa1PP0cN3ufnk5XpPRA/LmpB4H86PBA3J4vH7yUY9GDshhPb6O12TcgJpp9AByd7wmgwbkbX48bs9k0IAc8zQ/GjMgx/PjrB4NGJDjelwaLqDG6r6gX9bjb340WkDe5ueEy3o0VEDe6vF+vCYDBeRKgOM1GSWgLvPT9G+oTo0SkCth5keDBOTq9ROpHo0QkON6IugfkGPu50fdA+o4P+Vf0MGO14QFKiTe8Zr0DMjP6+esniDzo44B+aknNk5YtsDzo14BdZ+fYi/o2PWoS0Dd60FBnLAM4edH7QPyMz/UIynmAhV4AEX9rc+5pgH5mZ8zMedHLQPyUw/zcyLiCcsyV0/Y+VGzgJzMD/WcaRHQUPXwNdayOGHJmJ851QMaan72o54FLBCy1A1otPnZ+QBifpZVDGi0enbitz6rOGGrFuphfn6pFZCT+ZlDPadYoGUcrwRVAhpzfra9oDleacoHNGY921BPMk4YshQOiPmJpmRAI9eT+gDi4bwRJywJ87OkWEAjz08qjtd2LNBPHK9dygRkfn6W62F+1hUIaPx6dn8LkXou4oRxvLLkBjT+/FzA8cqTFZDjepCIEzaP+Um0PyAr87P4guZ4lRB1gThehewMyMr8zFuth/nZZE9AtutZRT1bOT9hMw8gjldRmwOyPT8cr9K2BWS7HlTg/IS9wPxUsCEg2/NDPXV4XqDfL2geztWkBmR7flYxPzmSArJdD8erJs8nTOJ4VXc5IKPz8/RwLWm9HuYnn/cFQmUXArI6P3//J+aniaub28PSvxmtJwX1lMIJQ5bFgJgfpJgPiHqQiBOGLDMBMT9IxwIhy+uAmB9s8iIg6sFWnDBk+R0Q84MdngOiHuzDCUOWN2J+kIEFQpYf6APHdjx2zh0AAAAASUVORK5CYII=">
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBhMTYyOCIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwibGFuZyI6Iml0IiwibmFtZSI6IlZhbGVuemlhbm8gRWxlY3RyaWMiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0Iiwic2hvcnRfbmFtZSI6IlZhbGVuemlhbm8iLCJ0aGVtZV9jb2xvciI6IiMwYTE2MjgifQ==">
+<title>Valenziano Electric</title>
+<style>
+:root{--bg:#0a1628;--bg2:#0f2138;--card:#122a47;--card2:#173457;--line:#274a73;--text:#f4f8ff;--muted:#b9cbe2;--yellow:#ffc400;--yellow2:#ffd94d;--green:#35d07f;--red:#ff6b6b;--blue:#4da3ff;--radius:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#081222,var(--bg) 220px);color:var(--text);padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 24px}
+.top{display:flex;align-items:center;gap:14px;padding:8px 2px 18px}
+.logo{width:58px;height:58px;border-radius:16px;flex:0 0 auto;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.top h1{font-size:26px;line-height:1.05;margin:0;letter-spacing:-.02em}
+.top h1 span{color:var(--yellow)}
+.top p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.badge{display:inline-block;background:rgba(255,196,0,.14);color:var(--yellow2);border:1px solid rgba(255,196,0,.45);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-top:8px}
+.view{display:none;animation:fade .18s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}html{scroll-behavior:auto}}
+h2{font-size:23px;margin:6px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 16px;line-height:1.45}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 14px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.card h3{margin:0 0 12px;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}
+.bigbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);color:var(--text);border-radius:var(--radius);padding:18px;min-height:76px;font-size:18px;font-weight:800}
+.bigbtn small{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:3px;line-height:1.35}
+.bigbtn .ico{font-size:30px;width:52px;height:52px;flex:0 0 auto;display:grid;place-items:center;background:rgba(255,196,0,.15);border-radius:15px}
+.bigbtn.primary{background:linear-gradient(180deg,#ffd94d,var(--yellow));color:#1a1400;border-color:#ffe27a}
+.bigbtn.primary small{color:#5c4a00}
+.bigbtn.primary .ico{background:rgba(0,0,0,.12)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--yellow)}
+.stat span{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.field{margin-bottom:12px}
+input,select,textarea{width:100%;background:#0b1d33;border:1.5px solid var(--line);color:var(--text);border-radius:13px;padding:13px 14px;min-height:50px;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--yellow);outline-offset:1px;border-color:var(--yellow)}
+input.missing{border-color:var(--red);background:rgba(255,107,107,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:14px;padding:13px 18px;min-height:52px;font-weight:800;font-size:16px;text-decoration:none}
+.btn.yellow{background:var(--yellow);color:#1a1400;border-color:#ffe27a}
+.btn.green{background:#128c4b;color:#fff;border-color:#1db866}
+.btn.red{background:transparent;color:var(--red);border-color:rgba(255,107,107,.5)}
+.btn.block{width:100%}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{flex:1}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.itemrow{display:grid;grid-template-columns:1fr 76px 104px 44px;gap:8px;margin-bottom:10px;align-items:end}
+@media(max-width:560px){.itemrow{grid-template-columns:1fr 64px 92px 42px}}
+.iconbtn{width:44px;height:50px;border-radius:12px;border:1px solid rgba(255,107,107,.5);background:transparent;color:var(--red);font-size:20px}
+.totalbox{background:#081426;border:1.5px dashed rgba(255,196,0,.55);border-radius:16px;padding:16px;margin-top:14px}
+.totalbox .line{display:flex;justify-content:space-between;padding:5px 0;color:var(--muted)}
+.totalbox .grand{font-size:26px;font-weight:900;color:var(--yellow);border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.listitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.listitem h4{margin:0 0 4px;font-size:17px}
+.listitem p{margin:2px 0;color:var(--muted);font-size:14px;line-height:1.45}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(77,163,255,.18);color:#9ecbff}
+.pill.ok{background:rgba(53,208,127,.18);color:#7fe7ae}.pill.warn{background:rgba(255,196,0,.18);color:var(--yellow2)}.pill.bad{background:rgba(255,107,107,.18);color:#ffb1b1}
+.empty{text-align:center;color:var(--muted);padding:28px 16px;border:1.5px dashed var(--line);border-radius:16px;line-height:1.5}
+.note{background:rgba(255,196,0,.1);border:1px solid rgba(255,196,0,.4);border-radius:14px;padding:14px;line-height:1.55;font-size:14.5px;margin-bottom:14px}
+.note.blue{background:rgba(77,163,255,.1);border-color:rgba(77,163,255,.45)}
+.note.red{background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.5)}
+.check{display:flex;gap:12px;align-items:flex-start;background:#0b1d33;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:9px;min-height:52px;cursor:pointer}
+.check input{width:24px;height:24px;min-height:24px;flex:0 0 auto;accent-color:var(--yellow);margin:1px 0 0}
+.check span{line-height:1.4}
+.check.done span{color:var(--muted);text-decoration:line-through}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+summary{padding:17px 18px;font-weight:800;font-size:16.5px;cursor:pointer;min-height:56px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--yellow);font-weight:900}
+details[open] summary::after{content:"－"}
+details .body{padding:0 18px 18px;color:#dce8f7;line-height:1.6;font-size:15px}
+details .body ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--yellow2)}
+.result{background:#081426;border:1.5px solid rgba(53,208,127,.5);border-radius:16px;padding:16px;margin-top:14px;line-height:1.6}
+.result b.big{font-size:24px;color:var(--green)}
+.services{display:flex;flex-wrap:wrap;gap:8px}
+.services span{background:rgba(255,196,0,.12);border:1px solid rgba(255,196,0,.35);color:#ffe9a3;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(8,18,34,.97);border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+nav.tabbar button{flex:1;background:none;border:none;color:var(--muted);font-size:11.5px;font-weight:700;padding:6px 2px;min-height:54px;border-radius:12px}
+nav.tabbar button .t{display:block;font-size:22px;margin-bottom:2px}
+nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
+.modal{position:fixed;inset:0;background:rgba(3,8,18,.72);display:none;place-items:center;z-index:120;padding:20px}.modal.show{display:grid}.modal .box{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:420px;width:100%}.modal p{line-height:1.55;font-size:16.5px;margin:0 0 6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#fff;color:#10233c;font-weight:800;padding:14px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.steps{counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;padding:10px 0 10px 48px;position:relative;line-height:1.5;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:#1a1400;font-weight:900;display:grid;place-items:center}
+#printArea{display:none}
+@media print{
+ body{background:#fff;color:#000;padding:0}
+ .wrap,nav.tabbar,.modal{position:fixed;inset:0;background:rgba(3,8,18,.72);display:none;place-items:center;z-index:120;padding:20px}.modal.show{display:grid}.modal .box{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:420px;width:100%}.modal p{line-height:1.55;font-size:16.5px;margin:0 0 6px}
+.toast{display:none!important}
+ #printArea{display:block;font-family:Arial,sans-serif;color:#111;padding:24px}
+ #printArea h1{font-size:26px;margin:0}#printArea h1 span{color:#d99a00}
+ #printArea table th{color:#111;background:#f2f2f2}
+ #printArea .ptotal{text-align:right;font-size:20px;font-weight:900;margin-top:16px}
+ #printArea .sign{display:flex;gap:40px;margin-top:56px}
+ #printArea .sign div{flex:1;border-top:1px solid #333;padding-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFZElEQVR4nO3bO27USxTE4QIhZOEICSGHhLMGFoEslscirq4c3RV4DQ5vSIDkaCRERNCMmVf3/9WPc+rUL0XCE3yq0xj71buPO6hKvf3wafRHqNnr0R+AJzIZEA5VSDjqxDcbv378Lxwqm3BUiHI2IBzbY5UB4VCFhGNTxLMB4dgStwwIhyokHCujnw0IhyokHGuKMBsQjkXtH3f7f56CyIBwzG//uANw+zXQTzgIx7LizAaEY2b7xx2+/zv6U9SvIAPCoQoJx3QxZwPCMRmrjDkJR9AmZwPCUY51NubIgHCoQsKRLfhsQDhyXZFxd//+y88xn6Ze82VAOFQh4biSDkpKOFQ24ThPs/GScJwkGccJh8omHH/TbJwlHOStlgHheIl1NrYkHACvjC2zAeFQhYRDs5FNODjbLgPCwTobVQqNg1VGldlAcByU1ZKByDhYZ6NicXFQVnE2EBaHZmNOEXGskeHhB0jrzgZi4qCsugwExKGDMr9wOChrMRuIhkOzsahAOFhlNJoNhMJBWTsZiIODdTaaFgUHZU1nA0FwUM5GaxmIgINSRp/4cVDWYTZAj0OzsSVmHKwy+swGuHFQ1k0GiHGwzkbPaHFQ1nM2wIqDcjY6ywAlDkoZQyLEQVn/2QAfjiaz4eEHSFvEhoOyIbMBMhyUr41RMsCEg1LG2HhwUDZwNkCDg3I2xsoADQ7VIgYcmo1GucdBKcNI7nFQZmE2ALwZ/QE21W02nh9uOnyV1O3np25fq5xvHJ3qdraMfZ/e8VmhfG0YOSgprzgIZdzd2zkoKa842DJ2UFIucbDNxt39+y8/TR2UlEscqk/+cGg2uuUMh2T0zBkO1TNPODQbnfOEgyrzMuAIB9VsmPyuxmU+cFDJOGR8NuAFB1VOZgMucFDNxkGG/dmACxw8uZIB+zioZsNbpnFQyfA2GzCOgyc/j9Dj7OKgmo1DjmYDlnHw5PCgpIz+gPH+cQcAd/cNv0afWfJ5UFJGcdx+fnr74VO7v7/TrxocyXA3GzB7VprK6J9HGbCJo7WM54ebHjfF80FJWcTBkPODkjKHg+yguM4WDhIZFLMBazgYYpEBUzj6zEbb16j/R+hxhnCQ5X02YAcHw2uD6KCkTOAgk0GTCRzuO5XBMRuwgKPnbHT63ihL43G4j3Q2MByH+9cGrwyMxeFeBnuBzkr9Bwf1bGAgDvezwS4Do3CQyWAt0FlpF+VsYAgOzYaXoixHtdfohQzW2UB/HO5n4zRiGeiMw72MMAclFeWsVCjSQUn1w+F7NuLJQJDl0H/GrqsTDs2Gx3rgIJMRpxBnZX3XZASZDXTA4Xs2LoojA61xWJCx/jUa+KCkdFYyxT4oqYY4LMxGxaLJgJbjeuEPSqoVDsezoYNyqAkOOzIWv0a1GUfprEwXczbQAoed2VicDsppWo5DOigXVcbheDauFXk2UBeHNRkLXqOajWvprGRlBJ8NVMRhbTbmJhn56uDwKkMVi31WNBvFKuCwORvTr1HJmCrqcuifJzPaisPmbKxOs3HcJhxeZWg25sV5VkoPjrwMzcZZ63F4nY1MknEZ53Jk00FZ0kocLmdDB2Vha3BIRpAIz4p+bbpWi3FoNuK0DAeZDFWO8KzMT7NRbgEOstmQjMnYluPkNaqDsq25OPzNRlGGZmNOs3D4k1FMMmbGdlb+pINSo2kc/mZDB6VSEzh8yXh+uAGgzagV6VnJpNlYVAmHs9n49h+KsyEZS3v17uMu92e+cEwmHEvLLodkqOs4JEMh2oNULeoKDs2GSmk5VLZzHJoN9dIJDslQx+msqGx/cWg21Fl/cEiGukxnRWV7Dc2GyqTlUNl+A7fem3ffHXlHAAAAAElFTkSuQmCC" alt="Icona Valenziano Electric">
+<div>
+<h1>Valenziano <span>Electric</span></h1>
+<p>La tua app di lavoro, in tasca.</p>
+<span class="badge">⚡ Solo per Antonio</span>
+</div>
+</header>
+
+<!-- HOME -->
+<section class="view active" id="view-home">
+<div class="grid3" style="margin-bottom:14px">
+<div class="stat"><b id="stQuotes">0</b><span>Preventivi aperti</span></div>
+<div class="stat"><b id="stJobs">0</b><span>Lavori in corso</span></div>
+<div class="stat"><b id="stTotal">0 €</b><span>Valore preventivi aperti</span></div>
+</div>
+<div style="display:grid;gap:12px">
+<button class="bigbtn primary" onclick="go('preventivo')"><span class="ico">🧾</span><span>Nuovo preventivo<small>Prezzi tuoi salvati, totale e invio WhatsApp</small></span></button>
+<button class="bigbtn" onclick="go('lavori')"><span class="ico">🛠️</span><span>Lavori<small>Stato e checklist di cantiere</small></span></button>
+<button class="bigbtn" onclick="go('clienti')"><span class="ico">👤</span><span>Clienti<small>Contatti pronti per preventivi e lavori</small></span></button>
+<button class="bigbtn" onclick="go('calcoli')"><span class="ico">🧮</span><span>Calcoli<small>Corrente, caduta di tensione, fotovoltaico</small></span></button>
+<button class="bigbtn" onclick="go('documenti')"><span class="ico">📋</span><span>Documenti<small>Checklist DiCo fine lavori</small></span></button>
+<button class="bigbtn" onclick="go('prontuario')"><span class="ico">📖</span><span>Prontuario<small>Protezioni, sezioni, collegamenti</small></span></button>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>I tuoi servizi</h3>
+<div class="services">
+<span>Impianti civili</span><span>Impianti industriali</span><span>Automazioni</span><span>Videosorveglianza</span><span>Fotovoltaico</span><span>Impianti tecnologici</span><span>Climatizzazione</span>
+</div>
+</div>
+<div class="card" id="installCard">
+<h3>📱 Mettila sulla schermata Home</h3>
+<p class="sub" style="margin-bottom:8px">Così si apre a tutto schermo come un'app vera, con la sua icona, senza passare da altre app.</p>
+<ol class="steps">
+<li>Apri questa pagina in <b>Safari</b> sull'iPhone.</li>
+<li>Tocca il pulsante <b>Condividi</b> (quadrato con freccia in su).</li>
+<li>Scorri e tocca <b>“Aggiungi alla schermata Home”</b>.</li>
+<li>Lascia il nome <b>Valenziano Electric</b> e tocca <b>Aggiungi</b>.</li>
+</ol>
+<p class="sub" style="margin:12px 0 0" id="standaloneMsg"></p>
+</div>
+<div class="note blue"><b>I tuoi dati restano sul telefono.</b> Preventivi, clienti e prezzi sono salvati solo su questo dispositivo e <b>non sono sincronizzati</b> con nessun account. Fai ogni tanto un backup dalla sezione qui sotto, così non li perdi se cambi telefono.</div>
+<div class="card">
+<h3>💾 Backup dei dati</h3>
+<p class="sub">Esporta un file con tutti i tuoi dati, oppure ripristina un backup salvato prima.</p>
+<div class="btnrow" style="margin-top:0">
+<button class="btn yellow" onclick="exportBackup()">⬇️ Esporta backup</button>
+<label class="btn" for="importFile" style="margin:0">⬆️ Importa backup</label>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
+</div>
+</div>
+</section>
+
+<!-- PREVENTIVO -->
+<section class="view" id="view-preventivo">
+<h2>Preventivo veloce</h2>
+<p class="sub">Compila in cantiere, salva e manda al cliente su WhatsApp o come PDF.</p>
+<div class="card">
+<h3>Cliente e lavoro</h3>
+<div class="grid">
+<div class="field"><label for="qClient">Nome cliente *</label><input id="qClient" placeholder="Es. Mario Rossi" autocomplete="name"></div>
+<div class="field"><label for="qPhone">Telefono (per WhatsApp)</label><input id="qPhone" type="tel" placeholder="Es. 333 1234567" autocomplete="tel"></div>
+<div class="field"><label for="qPlace">Luogo del lavoro</label><input id="qPlace" placeholder="Es. Castelbuono, Via Roma 1"></div>
+<div class="field"><label for="qStatus">Stato</label>
+<select id="qStatus"><option>Bozza</option><option>Inviato</option><option>Accettato</option><option>Rifiutato</option><option>Completato</option></select></div>
+</div>
+<div class="field"><label for="qJob">Descrizione del lavoro</label><textarea id="qJob" placeholder="Es. Rifacimento impianto cucina e nuovo quadro"></textarea></div>
+</div>
+<div class="card">
+<h3>Voci del preventivo</h3>
+<p class="sub">Scegli dal tuo listino: il prezzo si compila da solo. Puoi sempre correggerlo a mano.</p>
+<div class="itemrow" style="font-size:12px;color:var(--muted);font-weight:800"><span>VOCE</span><span>QTÀ</span><span>PREZZO €</span><span></span></div>
+<div id="qItems"></div>
+<button class="btn block" onclick="addItemRow()">＋ Aggiungi voce</button>
+<div class="grid" style="margin-top:16px">
+<div class="field"><label for="qVat">IVA %</label><input id="qVat" type="number" inputmode="decimal" value="22" min="0" step="any" oninput="calcQuote()"></div>
+<div class="field"><label for="qDeposit">Acconto %</label><input id="qDeposit" type="number" inputmode="decimal" value="30" min="0" max="100" step="any" oninput="calcQuote()"></div>
+</div>
+<div class="field"><label for="qTerms">Condizioni di pagamento</label>
+<input id="qTerms" value="Acconto all'accettazione, saldo a fine lavori"></div>
+<div class="field"><label for="qValid">Validità preventivo (giorni)</label>
+<input id="qValid" type="number" inputmode="numeric" value="30" min="1"></div>
+<div class="totalbox">
+<div class="line"><span>Imponibile</span><span id="tSub">0,00 €</span></div>
+<div class="line"><span>IVA</span><span id="tVat">0,00 €</span></div>
+<div class="line grand"><span>Totale</span><span id="tTotal">0,00 €</span></div>
+<div class="line"><span>Acconto</span><span id="tDep">0,00 €</span></div>
+<div class="line"><span>Saldo a fine lavori</span><span id="tBal">0,00 €</span></div>
+</div>
+<div class="btnrow">
+<button class="btn yellow" onclick="saveQuote()">💾 Salva preventivo</button>
+<button class="btn" onclick="newQuote()">Nuovo</button>
+</div>
+<div class="btnrow">
+<button class="btn green" onclick="sendWhatsApp()">💬 Invia su WhatsApp</button>
+<button class="btn" onclick="copyQuoteText()">📋 Copia testo</button>
+</div>
+<div class="btnrow">
+<button class="btn block" onclick="printQuote()">🖨️ Stampa / Salva PDF</button>
+</div>
+<p class="sub" style="margin:12px 0 0;font-size:13.5px">Per il PDF: tocca “Stampa / Salva PDF”, poi in Safari usa Condividi → Salva su File, oppure manda direttamente la stampa.</p>
+</div>
+<div class="card">
+<h3>Preventivi salvati</h3>
+<div id="quoteList"></div>
+</div>
+<div class="card">
+<h3>🏷️ Il tuo listino prezzi</h3>
+<p class="sub">Imposta una volta i tuoi prezzi: l'app li ricorda per tutti i preventivi. Lascia vuoto ciò che non usi — nessun prezzo è preimpostato.</p>
+<div id="priceList"></div>
+<div class="row" style="margin-top:6px">
+<input id="newPriceName" placeholder="Nuova voce (es. Punto TV)">
+<button class="btn yellow" style="flex:0 0 auto" onclick="addPriceItem()">Aggiungi</button>
+</div>
+</div>
+</section>
+
+<!-- LAVORI -->
+<section class="view" id="view-lavori">
+<h2>Lavori</h2>
+<p class="sub">I cantieri in corso, con la checklist da spuntare man mano.</p>
+<div class="card">
+<h3>Nuovo lavoro</h3>
+<div class="field"><label for="jTitle">Lavoro *</label><input id="jTitle" placeholder="Es. Impianto abitazione"></div>
+<div class="grid">
+<div class="field"><label for="jClient">Cliente</label><input id="jClient" placeholder="Nome cliente"></div>
+<div class="field"><label for="jPlace">Luogo</label><input id="jPlace" placeholder="Comune / indirizzo"></div>
+<div class="field"><label for="jDate">Data inizio</label><input id="jDate" type="date"></div>
+<div class="field"><label for="jStatus">Stato</label>
+<select id="jStatus"><option>Da iniziare</option><option>In corso</option><option>In attesa materiali</option><option>Completato</option></select></div>
+</div>
+<button class="btn yellow block" onclick="addJob()">＋ Aggiungi lavoro</button>
+</div>
+<div id="jobList"></div>
+</section>
+
+<!-- CLIENTI -->
+<section class="view" id="view-clienti">
+<h2>Clienti</h2>
+<p class="sub">Tocca “Preventivo” su un cliente per compilare subito il preventivo con i suoi dati.</p>
+<div class="card">
+<h3>Nuovo cliente</h3>
+<div class="field"><label for="cName">Nome *</label><input id="cName" placeholder="Nome e cognome"></div>
+<div class="grid">
+<div class="field"><label for="cPhone">Telefono</label><input id="cPhone" type="tel" placeholder="333 1234567"></div>
+<div class="field"><label for="cPlace">Indirizzo / comune</label><input id="cPlace" placeholder="Via e comune"></div>
+</div>
+<div class="field"><label for="cNotes">Note</label><textarea id="cNotes" placeholder="Es. Chiavi dal vicino, citofono guasto…"></textarea></div>
+<button class="btn yellow block" onclick="addClient()">＋ Aggiungi cliente</button>
+</div>
+<div id="clientList"></div>
+</section>
+
+<!-- CALCOLI -->
+<section class="view" id="view-calcoli">
+<h2>Calcoli rapidi</h2>
+<p class="sub">Risultati indicativi per il lavoro in cantiere: verifica sempre con le norme CEI e le condizioni reali di posa.</p>
+
+<div class="card">
+<h3>⚡ Potenza ⇄ Corrente</h3>
+<div class="grid">
+<div class="field"><label for="pSystem">Impianto</label>
+<select id="pSystem"><option value="mono">Monofase 230 V</option><option value="tri">Trifase 400 V</option></select></div>
+<div class="field"><label for="pCos">cos φ</label><input id="pCos" type="number" inputmode="decimal" step="any" value="0.95"></div>
+<div class="field"><label for="pKw">Potenza (kW)</label><input id="pKw" type="number" inputmode="decimal" step="any" placeholder="Es. 3"></div>
+<div class="field"><label for="pAmp">oppure Corrente (A)</label><input id="pAmp" type="number" inputmode="decimal" step="any" placeholder="Es. 16"></div>
+</div>
+<button class="btn yellow block" onclick="calcPower()">Calcola</button>
+<div class="result" id="pResult" style="display:none"></div>
+<p class="sub" style="margin:12px 0 0;font-size:13.5px">Formule — Monofase: I = P / (230 × cos φ). Trifase: I = P / (√3 × 400 × cos φ).</p>
+</div>
+
+<div class="card">
+<h3>🔌 Caduta di tensione e sezione</h3>
+<div class="grid">
+<div class="field"><label for="vSystem">Linea</label>
+<select id="vSystem"><option value="mono">Monofase</option><option value="tri">Trifase</option></select></div>
+<div class="field"><label for="vMat">Materiale</label>
+<select id="vMat"><option value="0.0178">Rame</option><option value="0.0282">Alluminio</option></select></div>
+<div class="field"><label for="vLen">Lunghezza linea (m)</label><input id="vLen" type="number" inputmode="decimal" step="any" placeholder="Es. 30"></div>
+<div class="field"><label for="vAmp">Corrente (A)</label><input id="vAmp" type="number" inputmode="decimal" step="any" placeholder="Es. 16"></div>
+<div class="field"><label for="vSec">Sezione (mm²)</label>
+<select id="vSec"><option>1.5</option><option selected>2.5</option><option>4</option><option>6</option><option>10</option><option>16</option><option>25</option><option>35</option><option>50</option></select></div>
+<div class="field"><label for="vTarget">Caduta massima desiderata %</label><input id="vTarget" type="number" inputmode="decimal" step="any" value="4"></div>
+</div>
+<button class="btn yellow block" onclick="calcDrop()">Calcola</button>
+<div class="result" id="vResult" style="display:none"></div>
+<div class="note" style="margin:14px 0 0">La sezione si sceglie anche per <b>portata (Iz)</b>, tipo di posa, temperatura e coordinamento con la protezione: la caduta di tensione da sola non basta. Come riferimento generale la CEI 64-8 raccomanda di restare entro il 4% dal punto di consegna all'utilizzatore.</div>
+</div>
+
+<div class="card">
+<h3>☀️ Stima fotovoltaico</h3>
+<div class="grid">
+<div class="field"><label for="fKwp">Potenza impianto (kWp)</label><input id="fKwp" type="number" inputmode="decimal" step="any" placeholder="Es. 4.5"></div>
+<div class="field"><label for="fYield">Produzione specifica (kWh/kWp/anno)</label><input id="fYield" type="number" inputmode="decimal" step="any" placeholder="Inserisci il tuo dato"></div>
+<div class="field"><label for="fSelf">Autoconsumo %</label><input id="fSelf" type="number" inputmode="decimal" step="any" placeholder="Es. 50"></div>
+<div class="field"><label for="fPrice">Prezzo energia (€/kWh)</label><input id="fPrice" type="number" inputmode="decimal" step="any" placeholder="Dalla bolletta del cliente"></div>
+<div class="field"><label for="fExport">Valore energia immessa (€/kWh)</label><input id="fExport" type="number" inputmode="decimal" step="any" placeholder="Se lo conosci"></div>
+<div class="field"><label for="fCost">Costo impianto (€)</label><input id="fCost" type="number" inputmode="decimal" step="any" placeholder="Il tuo preventivo"></div>
+</div>
+<button class="btn yellow block" onclick="calcPv()">Calcola stima</button>
+<div class="result" id="fResult" style="display:none"></div>
+<p class="sub" style="margin:12px 0 0;font-size:13.5px">Stima orientativa con i dati che inserisci tu: esposizione, ombre, consumi reali e incentivi possono cambiare il risultato. Da verificare con sopralluogo e progetto.</p>
+</div>
+</section>
+
+<!-- DOCUMENTI -->
+<section class="view" id="view-documenti">
+<h2>Documenti fine lavori</h2>
+<p class="sub">Checklist per preparare la Dichiarazione di Conformità (DM 37/2008). I campi mancanti vengono evidenziati in rosso.</p>
+<div class="note red"><b>Attenzione:</b> questa checklist ti aiuta a non dimenticare nulla, ma <b>non sostituisce</b> la dichiarazione ufficiale, le verifiche e la firma dell'impresa abilitata. La DiCo va compilata sui modelli ufficiali e rilasciata da chi ha eseguito i lavori.</div>
+<div class="card">
+<h3>Dati da raccogliere</h3>
+<div id="docFields"></div>
+</div>
+<div class="card">
+<h3>Allegati e verifiche</h3>
+<div id="docChecks"></div>
+<div class="result" id="docSummary"></div>
+<div class="btnrow">
+<button class="btn" onclick="copyDocSummary()">📋 Copia riepilogo</button>
+<button class="btn red" onclick="resetDocs()">Azzera checklist</button>
+</div>
+</div>
+</section>
+
+<!-- PRONTUARIO -->
+<section class="view" id="view-prontuario">
+<h2>Prontuario</h2>
+<p class="sub">Riferimenti rapidi da cantiere. In caso di dubbio fanno fede le norme CEI e il progetto.</p>
+<div class="note red"><b>Sicurezza prima di tutto:</b> prima di lavorare, sezionare, bloccare contro le richiusure, verificare l'assenza di tensione con strumento provato e mettere a terra se necessario. Mai fidarsi del solo interruttore.</div>
+
+<details open><summary>Colori dei conduttori (CEI)</summary><div class="body">
+<ul>
+<li><b>Terra (PE):</b> giallo-verde — solo per la protezione, mai come neutro o fase.</li>
+<li><b>Neutro (N):</b> blu chiaro.</li>
+<li><b>Fasi:</b> marrone, nero, grigio (L1, L2, L3).</li>
+<li>In impianti vecchi i colori possono non rispettare la norma: verifica sempre con lo strumento prima di toccare.</li>
+</ul></div></details>
+
+<details><summary>Sezioni tipiche in abitazione</summary><div class="body">
+<table>
+<tr><th>Circuito</th><th>Sezione tipica</th><th>Protezione tipica</th></tr>
+<tr><td>Punti luce</td><td>1,5 mm²</td><td>10 A</td></tr>
+<tr><td>Prese 16 A</td><td>2,5 mm²</td><td>16 A</td></tr>
+<tr><td>Linea cucina / induzione</td><td>4–6 mm²</td><td>20–32 A</td></tr>
+<tr><td>Montante abitazione</td><td>6–10 mm²</td><td>32–40 A</td></tr>
+</table>
+<p>Valori orientativi per posa ordinaria: portata reale dipende da tipo di cavo, posa, temperatura e raggruppamento. Verifica Iz e coordinamento Ib ≤ In ≤ Iz.</p>
+</div></details>
+
+<details><summary>Differenziali (RCD)</summary><div class="body">
+<ul>
+<li><b>30 mA:</b> protezione aggiuntiva per prese e circuiti in abitazione, bagni e ambienti umidi.</li>
+<li><b>Tipo AC:</b> solo correnti sinusoidali — spesso insufficiente con elettronica moderna.</li>
+<li><b>Tipo A:</b> anche componenti pulsanti; consigliato con lavatrici, climatizzatori inverter, induzione.</li>
+<li><b>Tipo F / B:</b> per carichi particolari (inverter, ricarica veicoli elettrici secondo progetto).</li>
+<li>Prova con il tasto TEST periodicamente e con strumento a fine lavori.</li>
+</ul></div></details>
+
+<details><summary>Quadro elettrico — controlli</summary><div class="body">
+<ul>
+<li>Sezionatore generale accessibile e identificato.</li>
+<li>Ogni circuito etichettato in modo chiaro.</li>
+<li>Serraggio morsetti verificato, niente rame scoperto o fili schiacciati.</li>
+<li>Grado IP adeguato al luogo; riserva di spazio per ampliamenti.</li>
+<li>Schema e targhetta aggiornati a fine lavori.</li>
+</ul></div></details>
+
+<details><summary>Bagno e zone</summary><div class="body">
+<ul>
+<li>Rispetta le zone 0, 1 e 2: apparecchi e prese solo dove consentiti e con IP adeguato.</li>
+<li>Collegamenti equipotenziali supplementari dove richiesti.</li>
+<li>Protezione differenziale 30 mA sui circuiti del bagno.</li>
+</ul></div></details>
+
+<details><summary>Prima di consegnare il lavoro</summary><div class="body">
+<ul>
+<li>Prove: continuità PE, isolamento, intervento differenziali, polarità, caduta di tensione se richiesta.</li>
+<li>Foto del quadro e dell'impianto per il cliente (e per te).</li>
+<li>DiCo con allegati, libretto d'uso e manutenzione, schema.</li>
+<li>Spiega al cliente come riarmare protezioni e cosa fare in caso di scatto.</li>
+</ul></div></details>
+
+<div class="note blue">Riferimenti principali: <b>DM 37/2008</b> (sicurezza impianti e DiCo), <b>CEI 64-8</b> (impianti elettrici utilizzatori), <b>CEI 0-21</b> (connessione alla rete BT). Controlla sempre l'edizione vigente.</div>
+</section>
+</div>
+
+<nav class="tabbar" aria-label="Navigazione">
+<button data-go="home" class="on"><span class="t">🏠</span>Home</button>
+<button data-go="preventivo"><span class="t">🧾</span>Preventivo</button>
+<button data-go="lavori"><span class="t">🛠️</span>Lavori</button>
+<button data-go="clienti"><span class="t">👤</span>Clienti</button>
+<button data-go="calcoli"><span class="t">🧮</span>Calcoli</button>
+<button data-go="documenti"><span class="t">📋</span>Documenti</button>
+<button data-go="prontuario"><span class="t">📖</span>Prontuario</button>
+</nav>
+<div class="toast" id="toast"></div>
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true"><div class="box"><p id="confirmText"></p><div class="btnrow"><button class="btn" onclick="closeConfirm()">Annulla</button><button class="btn yellow" id="confirmYes">Conferma</button></div></div></div>
+<div id="printArea"></div>
+
+<script>
+var KEY='valenzianoElectricAppV1';
+var DEFAULT_PRICES=['Punto luce','Presa 16 A','Presa schuko','Linea dedicata','Quadro elettrico','Interruttore differenziale','Ora di manodopera','Sopralluogo','Punto TV / dati','Citofono / videocitofono','Climatizzatore (installazione)','Pannello fotovoltaico','Telecamera videosorveglianza','Automazione cancello'];
+var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
+var DOC_FIELDS=[
+ ['impresa','Impresa installatrice'],['piva','Partita IVA / iscrizione CCIAA'],['resp','Responsabile tecnico'],
+ ['cliente','Cliente / committente'],['indirizzo','Indirizzo dell\'impianto'],['intervento','Tipo di intervento (nuovo, rifacimento, ampliamento…)'],
+ ['norme','Norme tecniche applicate'],['materiali','Materiali e componenti utilizzati'],['prove','Prove e verifiche eseguite']];
+var DOC_CHECKS=['Relazione con tipologie dei materiali utilizzati','Schema dell\'impianto realizzato','Copia del certificato di riconoscimento dei requisiti tecnico-professionali','Dichiarazione di conformità di eventuali impianti preesistenti','Progetto (quando richiesto)','Libretto d\'uso e manutenzione','Prove strumentali registrate (continuità, isolamento, differenziali)','Foto del quadro e dell\'impianto'];
+var db=load();
+var editingQuoteId=null;
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function load(){
+ try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.prices)return d}}catch(e){}
+ return {prices:DEFAULT_PRICES.map(function(n){return{id:uid(),name:n,price:''}}),quotes:[],clients:[],jobs:[],docFields:{},docChecks:{}};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Spazio sul telefono esaurito: fai un backup')}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){var n=parseFloat(String(v==null?'':v).replace(',','.'));return isNaN(n)?0:n}
+function eur(n){return n.toLocaleString('it-IT',{style:'currency',currency:'EUR'})}
+function fmt(n,d){return n.toLocaleString('it-IT',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})}
+var toastTimer=null;
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2600)}
+
+var confirmCallback=null;
+function askConfirm(msg,cb){document.getElementById('confirmText').textContent=msg;confirmCallback=cb;document.getElementById('confirmModal').classList.add('show')}
+function closeConfirm(){document.getElementById('confirmModal').classList.remove('show');confirmCallback=null}
+document.getElementById('confirmYes').addEventListener('click',function(){var cb=confirmCallback;closeConfirm();if(cb)cb()});
+function go(view){
+ document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+view)});
+ document.querySelectorAll('nav.tabbar button').forEach(function(b){b.classList.toggle('on',b.dataset.go===view)});
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('nav.tabbar button').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+
+/* ---------- Home ---------- */
+function renderHome(){
+ var open=db.quotes.filter(function(q){return q.status!=='Rifiutato'&&q.status!=='Completato'});
+ document.getElementById('stQuotes').textContent=open.length;
+ document.getElementById('stJobs').textContent=db.jobs.filter(function(j){return j.status!=='Completato'}).length;
+ document.getElementById('stTotal').textContent=eur(open.reduce(function(s,q){return s+(q.total||0)},0));
+ var standalone=(window.navigator.standalone===true)||window.matchMedia('(display-mode: standalone)').matches;
+ document.getElementById('standaloneMsg').innerHTML=standalone
+  ?'<b style="color:var(--green)">✅ Stai già usando l\'app dalla schermata Home.</b>'
+  :'Se la stai aprendo da un link, aggiungila ora alla Home: da lì in poi la apri come una vera app.';
+}
+
+/* ---------- Listino ---------- */
+function renderPrices(){
+ var box=document.getElementById('priceList');
+ if(!db.prices.length){box.innerHTML='<div class="empty">Listino vuoto.<br>Aggiungi le voci che usi di solito.</div>';return}
+ box.innerHTML=db.prices.map(function(p){
+  return '<div class="row" style="margin-bottom:9px">'
+   +'<input value="'+esc(p.name)+'" aria-label="Nome voce" onchange="updatePrice(\''+p.id+'\',\'name\',this.value)">'
+   +'<input style="flex:0 0 118px" type="number" inputmode="decimal" step="any" min="0" placeholder="Prezzo €" value="'+esc(p.price)+'" aria-label="Prezzo" onchange="updatePrice(\''+p.id+'\',\'price\',this.value)">'
+   +'<button class="iconbtn" style="flex:0 0 44px" aria-label="Elimina voce" onclick="deletePrice(\''+p.id+'\')">✕</button></div>';
+ }).join('');
+}
+function updatePrice(id,field,value){
+ var p=db.prices.find(function(x){return x.id===id});if(!p)return;
+ p[field]=value;save();refreshItemSelects();toast('Listino aggiornato');
+}
+function deletePrice(id){db.prices=db.prices.filter(function(p){return p.id!==id});save();renderPrices();refreshItemSelects()}
+function addPriceItem(){
+ var inp=document.getElementById('newPriceName');var name=inp.value.trim();
+ if(!name){toast('Scrivi il nome della voce');return}
+ db.prices.push({id:uid(),name:name,price:''});inp.value='';save();renderPrices();refreshItemSelects();toast('Voce aggiunta: imposta il prezzo');
+}
+
+/* ---------- Preventivo ---------- */
+function itemOptions(selected){
+ var opts='<option value="">— Voce libera —</option>';
+ db.prices.forEach(function(p){
+  opts+='<option value="'+esc(p.id)+'"'+(p.id===selected?' selected':'')+'>'+esc(p.name)+(p.price!==''&&p.price!=null?' · '+eur(num(p.price)):' · prezzo da impostare')+'</option>';
+ });
+ return opts;
+}
+function addItemRow(item){
+ item=item||{name:'',qty:1,price:'',priceId:''};
+ var div=document.createElement('div');div.className='itemrow';
+ div.innerHTML='<div><select class="itSel" aria-label="Voce dal listino">'+itemOptions(item.priceId)+'</select>'
+  +'<input class="itName" style="margin-top:6px" placeholder="Descrizione voce" value="'+esc(item.name)+'"></div>'
+  +'<input class="itQty" type="number" inputmode="decimal" step="any" min="0" value="'+esc(item.qty)+'" aria-label="Quantità">'
+  +'<input class="itPrice" type="number" inputmode="decimal" step="any" min="0" placeholder="0,00" value="'+esc(item.price)+'" aria-label="Prezzo unitario">'
+  +'<button class="iconbtn" aria-label="Rimuovi voce">✕</button>';
+ div.querySelector('.itSel').addEventListener('change',function(){
+  var p=db.prices.find(function(x){return x.id===this.value});
+  if(p){div.querySelector('.itName').value=p.name;if(p.price!==''&&p.price!=null)div.querySelector('.itPrice').value=p.price;else toast('Prezzo da impostare nel listino')}
+  calcQuote();
+ });
+ div.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calcQuote)});
+ div.querySelector('.iconbtn').addEventListener('click',function(){div.remove();calcQuote()});
+ document.getElementById('qItems').appendChild(div);
+ calcQuote();
+}
+function refreshItemSelects(){
+ document.querySelectorAll('#qItems .itemrow').forEach(function(row){
+  var sel=row.querySelector('.itSel');var cur=sel.value;sel.innerHTML=itemOptions(cur);
+ });
+}
+function collectItems(){
+ var items=[];
+ document.querySelectorAll('#qItems .itemrow').forEach(function(row){
+  var name=row.querySelector('.itName').value.trim();
+  var qty=num(row.querySelector('.itQty').value);
+  var price=num(row.querySelector('.itPrice').value);
+  if(name||price)items.push({name:name||'Voce',qty:qty,price:price,priceId:row.querySelector('.itSel').value});
+ });
+ return items;
+}
+function quoteTotals(items){
+ var sub=items.reduce(function(s,i){return s+i.qty*i.price},0);
+ var vatRate=num(document.getElementById('qVat').value);
+ var depRate=num(document.getElementById('qDeposit').value);
+ var vat=sub*vatRate/100,total=sub+vat,dep=total*depRate/100;
+ return{sub:sub,vat:vat,vatRate:vatRate,total:total,dep:dep,depRate:depRate,bal:total-dep};
+}
+function calcQuote(){
+ var t=quoteTotals(collectItems());
+ document.getElementById('tSub').textContent=eur(t.sub);
+ document.getElementById('tVat').textContent=eur(t.vat);
+ document.getElementById('tTotal').textContent=eur(t.total);
+ document.getElementById('tDep').textContent=eur(t.dep);
+ document.getElementById('tBal').textContent=eur(t.bal);
+ return t;
+}
+function currentQuote(){
+ var items=collectItems();var t=quoteTotals(items);
+ return{id:editingQuoteId||uid(),
+  client:document.getElementById('qClient').value.trim(),
+  phone:document.getElementById('qPhone').value.trim(),
+  place:document.getElementById('qPlace').value.trim(),
+  job:document.getElementById('qJob').value.trim(),
+  status:document.getElementById('qStatus').value,
+  items:items,vat:t.vatRate,deposit:t.depRate,
+  terms:document.getElementById('qTerms').value.trim(),
+  valid:document.getElementById('qValid').value,
+  sub:t.sub,vatAmount:t.vat,total:t.total,depAmount:t.dep,balAmount:t.bal,
+  date:new Date().toISOString()};
+}
+function saveQuote(){
+ var q=currentQuote();
+ if(!q.client){toast('Inserisci il nome del cliente');document.getElementById('qClient').focus();return}
+ if(!q.items.length){toast('Aggiungi almeno una voce');return}
+ var idx=db.quotes.findIndex(function(x){return x.id===q.id});
+ if(idx>=0)db.quotes[idx]=q;else db.quotes.unshift(q);
+ editingQuoteId=q.id;save();renderQuotes();renderHome();
+ toast('Preventivo salvato ✅');
+}
+function newQuote(){
+ editingQuoteId=null;
+ ['qClient','qPhone','qPlace','qJob'].forEach(function(id){document.getElementById(id).value=''});
+ document.getElementById('qStatus').value='Bozza';
+ document.getElementById('qItems').innerHTML='';addItemRow();
+ toast('Nuovo preventivo');
+}
+function loadQuote(id){
+ var q=db.quotes.find(function(x){return x.id===id});if(!q)return;
+ editingQuoteId=q.id;
+ document.getElementById('qClient').value=q.client||'';
+ document.getElementById('qPhone').value=q.phone||'';
+ document.getElementById('qPlace').value=q.place||'';
+ document.getElementById('qJob').value=q.job||'';
+ document.getElementById('qStatus').value=q.status||'Bozza';
+ document.getElementById('qVat').value=q.vat!=null?q.vat:22;
+ document.getElementById('qDeposit').value=q.deposit!=null?q.deposit:30;
+ document.getElementById('qTerms').value=q.terms||'';
+ document.getElementById('qValid').value=q.valid||30;
+ document.getElementById('qItems').innerHTML='';
+ (q.items&&q.items.length?q.items:[{}]).forEach(addItemRow);
+ go('preventivo');toast('Preventivo caricato');
+}
+function deleteQuote(id){
+ askConfirm('Eliminare questo preventivo?',function(){
+ db.quotes=db.quotes.filter(function(q){return q.id!==id});
+ if(editingQuoteId===id)editingQuoteId=null;
+ save();renderQuotes();renderHome();toast('Preventivo eliminato');
+ });
+}
+function statusPill(s){
+ var cls=s==='Accettato'||s==='Completato'?'ok':s==='Rifiutato'?'bad':s==='Inviato'?'warn':'';
+ return '<span class="pill '+cls+'">'+esc(s)+'</span>';
+}
+function renderQuotes(){
+ var box=document.getElementById('quoteList');
+ if(!db.quotes.length){box.innerHTML='<div class="empty">Nessun preventivo salvato.<br>Compila il primo qui sopra.</div>';return}
+ box.innerHTML=db.quotes.map(function(q){
+  var d=q.date?new Date(q.date).toLocaleDateString('it-IT'):'';
+  return '<div class="listitem"><h4>'+esc(q.client)+' · '+eur(q.total||0)+'</h4>'
+   +'<p>'+statusPill(q.status)+' &nbsp;'+esc(d)+(q.place?' · '+esc(q.place):'')+'</p>'
+   +(q.job?'<p>'+esc(q.job)+'</p>':'')
+   +'<div class="btnrow"><button class="btn" onclick="loadQuote(\''+q.id+'\')">Apri</button>'
+   +'<button class="btn red" onclick="deleteQuote(\''+q.id+'\')">Elimina</button></div></div>';
+ }).join('');
+}
+function quoteText(q){
+ var lines=['⚡ VALENZIANO ELECTRIC','Preventivo per: '+q.client];
+ if(q.place)lines.push('Luogo: '+q.place);
+ if(q.job)lines.push('Lavoro: '+q.job);
+ lines.push('');
+ q.items.forEach(function(i){lines.push('• '+i.name+' — '+fmt(i.qty,i.qty%1?2:0)+' × '+eur(i.price)+' = '+eur(i.qty*i.price))});
+ lines.push('','Imponibile: '+eur(q.sub),'IVA '+fmt(q.vat,0)+'%: '+eur(q.vatAmount),'TOTALE: '+eur(q.total));
+ if(q.depAmount>0)lines.push('Acconto ('+fmt(q.deposit,0)+'%): '+eur(q.depAmount),'Saldo a fine lavori: '+eur(q.balAmount));
+ if(q.terms)lines.push('Condizioni: '+q.terms);
+ if(q.valid)lines.push('Validità preventivo: '+q.valid+' giorni');
+ lines.push('','Per accettare, rispondi a questo messaggio. Grazie!');
+ return lines.join('\n');
+}
+function copyText(text,msg){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(function(){toast(msg)},function(){fallbackCopy(text,msg)});
+ }else fallbackCopy(text,msg);
+}
+function fallbackCopy(text,msg){
+ var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy');toast(msg)}catch(e){toast('Copia non riuscita')}
+ ta.remove();
+}
+function copyQuoteText(){
+ var q=currentQuote();
+ if(!q.client){toast('Inserisci il nome del cliente');return}
+ copyText(quoteText(q),'Testo preventivo copiato 📋');
+}
+function sendWhatsApp(){
+ var q=currentQuote();
+ if(!q.client){toast('Inserisci il nome del cliente');return}
+ var digits=q.phone.replace(/\D/g,'');
+ if(digits.length===10&&digits.charAt(0)==='3')digits='39'+digits;
+ var url=digits?'https://wa.me/'+digits+'?text='+encodeURIComponent(quoteText(q))
+               :'https://wa.me/?text='+encodeURIComponent(quoteText(q));
+ window.open(url,'_blank');
+}
+function printQuote(){
+ var q=currentQuote();
+ if(!q.client){toast('Inserisci il nome del cliente');return}
+ var rows=q.items.map(function(i){
+  return '<tr><td>'+esc(i.name)+'</td><td>'+fmt(i.qty,i.qty%1?2:0)+'</td><td>'+eur(i.price)+'</td><td>'+eur(i.qty*i.price)+'</td></tr>';
+ }).join('');
+ document.getElementById('printArea').innerHTML=
+  '<h1>Valenziano <span>Electric</span></h1>'
+  +'<p>Impianti civili e industriali · Automazioni · Videosorveglianza · Fotovoltaico · Impianti tecnologici · Climatizzazione</p><hr>'
+  +'<h2>Preventivo</h2>'
+  +'<p><b>Cliente:</b> '+esc(q.client)+(q.phone?' — '+esc(q.phone):'')+'<br>'
+  +(q.place?'<b>Luogo:</b> '+esc(q.place)+'<br>':'')
+  +'<b>Data:</b> '+new Date().toLocaleDateString('it-IT')+'</p>'
+  +(q.job?'<p><b>Lavoro:</b> '+esc(q.job)+'</p>':'')
+  +'<table><tr><th>Voce</th><th>Qtà</th><th>Prezzo</th><th>Importo</th></tr>'+rows+'</table>'
+  +'<p style="text-align:right">Imponibile: '+eur(q.sub)+'<br>IVA '+fmt(q.vat,0)+'%: '+eur(q.vatAmount)+'</p>'
+  +'<p class="ptotal">Totale: '+eur(q.total)+'</p>'
+  +(q.depAmount>0?'<p style="text-align:right">Acconto ('+fmt(q.deposit,0)+'%): '+eur(q.depAmount)+'<br>Saldo a fine lavori: '+eur(q.balAmount)+'</p>':'')
+  +(q.terms?'<p><b>Condizioni:</b> '+esc(q.terms)+'</p>':'')
+  +(q.valid?'<p>Validità del preventivo: '+esc(q.valid)+' giorni.</p>':'')
+  +'<div class="sign"><div>Valenziano Electric</div><div>Il cliente (per accettazione)</div></div>';
+ window.print();
+}
+
+/* ---------- Lavori ---------- */
+function addJob(){
+ var title=document.getElementById('jTitle').value.trim();
+ if(!title){toast('Scrivi il nome del lavoro');return}
+ db.jobs.unshift({id:uid(),title:title,
+  client:document.getElementById('jClient').value.trim(),
+  place:document.getElementById('jPlace').value.trim(),
+  date:document.getElementById('jDate').value,
+  status:document.getElementById('jStatus').value,
+  tasks:DEFAULT_TASKS.map(function(t){return{text:t,done:false}})});
+ ['jTitle','jClient','jPlace','jDate'].forEach(function(id){document.getElementById(id).value=''});
+ save();renderJobs();renderHome();toast('Lavoro aggiunto 🛠️');
+}
+function renderJobs(){
+ var box=document.getElementById('jobList');
+ if(!db.jobs.length){box.innerHTML='<div class="empty">Nessun lavoro salvato.<br>Aggiungi il primo cantiere qui sopra.</div>';return}
+ box.innerHTML=db.jobs.map(function(j){
+  var done=j.tasks.filter(function(t){return t.done}).length;
+  var checks=j.tasks.map(function(t,i){
+   return '<label class="check'+(t.done?' done':'')+'"><input type="checkbox" '+(t.done?'checked':'')
+    +' onchange="toggleTask(\''+j.id+'\','+i+',this.checked)"><span>'+esc(t.text)+'</span></label>';
+  }).join('');
+  return '<div class="card"><h3 style="margin-bottom:4px">'+esc(j.title)+'</h3>'
+   +'<p class="sub" style="margin-bottom:10px">'+esc(j.status)+(j.client?' · '+esc(j.client):'')+(j.place?' · '+esc(j.place):'')
+   +(j.date?' · dal '+new Date(j.date+'T00:00').toLocaleDateString('it-IT'):'')+'<br>Checklist: '+done+'/'+j.tasks.length+' completate</p>'
+   +checks
+   +'<div class="row"><input id="task-'+j.id+'" placeholder="Nuova attività…">'
+   +'<button class="btn" style="flex:0 0 auto" onclick="addTask(\''+j.id+'\')">Aggiungi</button></div>'
+   +'<div class="btnrow"><select onchange="setJobStatus(\''+j.id+'\',this.value)" aria-label="Stato lavoro">'
+   +['Da iniziare','In corso','In attesa materiali','Completato'].map(function(s){return '<option'+(s===j.status?' selected':'')+'>'+s+'</option>'}).join('')
+   +'</select><button class="btn red" onclick="deleteJob(\''+j.id+'\')">Elimina lavoro</button></div></div>';
+ }).join('');
+}
+function toggleTask(jobId,i,checked){
+ var j=db.jobs.find(function(x){return x.id===jobId});if(!j)return;
+ j.tasks[i].done=checked;save();renderJobs();
+}
+function addTask(jobId){
+ var inp=document.getElementById('task-'+jobId);var text=inp.value.trim();
+ if(!text)return;
+ var j=db.jobs.find(function(x){return x.id===jobId});j.tasks.push({text:text,done:false});
+ save();renderJobs();
+}
+function setJobStatus(jobId,status){
+ var j=db.jobs.find(function(x){return x.id===jobId});j.status=status;
+ save();renderJobs();renderHome();toast('Stato aggiornato');
+}
+function deleteJob(jobId){
+ askConfirm('Eliminare questo lavoro e la sua checklist?',function(){
+ db.jobs=db.jobs.filter(function(j){return j.id!==jobId});
+ save();renderJobs();renderHome();toast('Lavoro eliminato');
+ });
+}
+
+/* ---------- Clienti ---------- */
+function addClient(){
+ var name=document.getElementById('cName').value.trim();
+ if(!name){toast('Scrivi il nome del cliente');return}
+ db.clients.unshift({id:uid(),name:name,
+  phone:document.getElementById('cPhone').value.trim(),
+  place:document.getElementById('cPlace').value.trim(),
+  notes:document.getElementById('cNotes').value.trim()});
+ ['cName','cPhone','cPlace','cNotes'].forEach(function(id){document.getElementById(id).value=''});
+ save();renderClients();toast('Cliente aggiunto 👤');
+}
+function renderClients(){
+ var box=document.getElementById('clientList');
+ if(!db.clients.length){box.innerHTML='<div class="empty">Nessun cliente salvato.<br>Aggiungi il primo qui sopra.</div>';return}
+ box.innerHTML=db.clients.map(function(c){
+  var digits=(c.phone||'').replace(/\D/g,'');
+  if(digits.length===10&&digits.charAt(0)==='3')digits='39'+digits;
+  return '<div class="listitem"><h4>'+esc(c.name)+'</h4>'
+   +(c.phone?'<p>📞 '+esc(c.phone)+'</p>':'')+(c.place?'<p>📍 '+esc(c.place)+'</p>':'')
+   +(c.notes?'<p>'+esc(c.notes)+'</p>':'')
+   +'<div class="btnrow"><button class="btn yellow" onclick="quoteForClient(\''+c.id+'\')">🧾 Preventivo</button>'
+   +(digits?'<a class="btn green" target="_blank" rel="noopener" href="https://wa.me/'+digits+'">💬 WhatsApp</a>':'')
+   +'<button class="btn red" onclick="deleteClient(\''+c.id+'\')">Elimina</button></div></div>';
+ }).join('');
+}
+function quoteForClient(id){
+ var c=db.clients.find(function(x){return x.id===id});if(!c)return;
+ newQuote();
+ document.getElementById('qClient').value=c.name;
+ document.getElementById('qPhone').value=c.phone||'';
+ document.getElementById('qPlace').value=c.place||'';
+ go('preventivo');toast('Preventivo per '+c.name);
+}
+function deleteClient(id){
+ askConfirm('Eliminare questo cliente?',function(){
+ db.clients=db.clients.filter(function(c){return c.id!==id});
+ save();renderClients();toast('Cliente eliminato');
+ });
+}
+
+/* ---------- Calcoli ---------- */
+function showResult(id,html){var el=document.getElementById(id);el.innerHTML=html;el.style.display='block'}
+function calcPower(){
+ var system=document.getElementById('pSystem').value;
+ var cos=num(document.getElementById('pCos').value)||1;
+ var kw=num(document.getElementById('pKw').value);
+ var amp=num(document.getElementById('pAmp').value);
+ var factor=system==='tri'?Math.sqrt(3)*400:230;
+ if(kw>0){
+  var i=kw*1000/(factor*cos);
+  showResult('pResult','Corrente assorbita: <b class="big">'+fmt(i)+' A</b><br>'
+   +fmt(kw)+' kW · '+(system==='tri'?'trifase 400 V':'monofase 230 V')+' · cos φ '+fmt(cos)
+   +'<br><span style="color:var(--muted)">Protezione e sezione vanno coordinate con portata del cavo e tipo di posa.</span>');
+ }else if(amp>0){
+  var p=factor*amp*cos/1000;
+  showResult('pResult','Potenza: <b class="big">'+fmt(p)+' kW</b><br>'
+   +fmt(amp)+' A · '+(system==='tri'?'trifase 400 V':'monofase 230 V')+' · cos φ '+fmt(cos));
+ }else toast('Inserisci potenza oppure corrente');
+}
+function calcDrop(){
+ var system=document.getElementById('vSystem').value;
+ var rho=num(document.getElementById('vMat').value);
+ var len=num(document.getElementById('vLen').value);
+ var amp=num(document.getElementById('vAmp').value);
+ var sec=num(document.getElementById('vSec').value);
+ var target=num(document.getElementById('vTarget').value)||4;
+ if(!len||!amp||!sec){toast('Inserisci lunghezza, corrente e sezione');return}
+ var k=system==='tri'?Math.sqrt(3):2;
+ var volts=system==='tri'?400:230;
+ function drop(s){return k*rho*len*amp/s}
+ var dv=drop(sec),pct=dv/volts*100;
+ var sections=[1.5,2.5,4,6,10,16,25,35,50,70,95];
+ var suggested=null;
+ for(var i=0;i<sections.length;i++){if(drop(sections[i])/volts*100<=target){suggested=sections[i];break}}
+ var verdict=pct<=target
+  ?'<span style="color:var(--green);font-weight:800">✅ Entro il '+fmt(target,0)+'% desiderato</span>'
+  :'<span style="color:var(--red);font-weight:800">⚠️ Sopra il '+fmt(target,0)+'% desiderato</span>';
+ showResult('vResult','Caduta di tensione: <b class="big">'+fmt(dv)+' V ('+fmt(pct)+'%)</b><br>'+verdict
+  +(suggested?'<br>Sezione indicativa per restare entro il '+fmt(target,0)+'%: <b>'+fmt(suggested,suggested%1?1:0)+' mm²</b>':'')
+  +'<br><span style="color:var(--muted)">Verifica sempre portata Iz, posa e coordinamento con la protezione.</span>');
+}
+function calcPv(){
+ var kwp=num(document.getElementById('fKwp').value);
+ var y=num(document.getElementById('fYield').value);
+ var self=num(document.getElementById('fSelf').value);
+ var price=num(document.getElementById('fPrice').value);
+ var exp=num(document.getElementById('fExport').value);
+ var cost=num(document.getElementById('fCost').value);
+ if(!kwp||!y){toast('Inserisci potenza e produzione specifica');return}
+ var prod=kwp*y;
+ var selfKwh=prod*self/100,expKwh=prod-selfKwh;
+ var saving=selfKwh*price+expKwh*exp;
+ var html='Produzione stimata: <b class="big">'+fmt(prod,0)+' kWh/anno</b><br>'
+  +'Autoconsumo: '+fmt(selfKwh,0)+' kWh · Immessa: '+fmt(expKwh,0)+' kWh';
+ if(price>0||exp>0)html+='<br>Risparmio + valore immissione: <b>'+eur(saving)+' / anno</b>';
+ if(cost>0&&saving>0)html+='<br>Rientro stimato: <b>'+fmt(cost/saving,1)+' anni</b>';
+ html+='<br><span style="color:var(--muted)">Stima orientativa: da verificare con sopralluogo, consumi reali e incentivi vigenti.</span>';
+ showResult('fResult',html);
+}
+
+/* ---------- Documenti ---------- */
+function renderDocs(){
+ document.getElementById('docFields').innerHTML=DOC_FIELDS.map(function(f){
+  var val=db.docFields[f[0]]||'';
+  return '<div class="field"><label for="doc-'+f[0]+'">'+esc(f[1])+' *</label>'
+   +'<input id="doc-'+f[0]+'" class="'+(val?'':'missing')+'" value="'+esc(val)+'" oninput="updateDocField(\''+f[0]+'\',this.value)"></div>';
+ }).join('');
+ document.getElementById('docChecks').innerHTML=DOC_CHECKS.map(function(c,i){
+  var done=!!db.docChecks[i];
+  return '<label class="check'+(done?' done':'')+'"><input type="checkbox" '+(done?'checked':'')
+   +' onchange="toggleDocCheck('+i+',this.checked)"><span>'+esc(c)+'</span></label>';
+ }).join('');
+ renderDocSummary();
+}
+function updateDocField(key,value){
+ db.docFields[key]=value;save();
+ document.getElementById('doc-'+key).classList.toggle('missing',!value.trim());
+ renderDocSummary();
+}
+function toggleDocCheck(i,checked){db.docChecks[i]=checked;save();renderDocs()}
+function docMissing(){
+ var missing=DOC_FIELDS.filter(function(f){return !(db.docFields[f[0]]||'').trim()}).map(function(f){return f[1]});
+ DOC_CHECKS.forEach(function(c,i){if(!db.docChecks[i])missing.push(c)});
+ return missing;
+}
+function renderDocSummary(){
+ var missing=docMissing();
+ var total=DOC_FIELDS.length+DOC_CHECKS.length;
+ document.getElementById('docSummary').innerHTML=missing.length
+  ?'Completati <b>'+(total-missing.length)+'/'+total+'</b> — mancano:<br>• '+missing.map(esc).join('<br>• ')
+  :'<b style="color:var(--green)">✅ Checklist completa.</b> Ora compila e firma la DiCo ufficiale come impresa abilitata.';
+}
+function copyDocSummary(){
+ var lines=['CHECKLIST DOCUMENTI DiCo — Valenziano Electric',''];
+ DOC_FIELDS.forEach(function(f){lines.push(f[1]+': '+(db.docFields[f[0]]||'— MANCANTE'))});
+ lines.push('','Allegati e verifiche:');
+ DOC_CHECKS.forEach(function(c,i){lines.push((db.docChecks[i]?'✅ ':'⬜ ')+c)});
+ copyText(lines.join('\n'),'Riepilogo documenti copiato 📋');
+}
+function resetDocs(){
+ askConfirm('Azzerare tutta la checklist documenti?',function(){
+ db.docFields={};db.docChecks={};save();renderDocs();toast('Checklist azzerata');
+ });
+}
+
+/* ---------- Backup ---------- */
+function exportBackup(){
+ var blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='valenziano-electric-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+ toast('Backup esportato 💾');
+}
+function importBackup(event){
+ var file=event.target.files[0];if(!file)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  try{
+   var d=JSON.parse(reader.result);
+   if(!d||!Array.isArray(d.prices)||!Array.isArray(d.quotes))throw new Error('formato');
+   askConfirm('Importare il backup? Sostituirà i dati presenti sul telefono.',function(){
+   db={prices:d.prices,quotes:d.quotes,clients:d.clients||[],jobs:d.jobs||[],docFields:d.docFields||{},docChecks:d.docChecks||{}};
+   editingQuoteId=null;save();renderAll();newQuote();
+   toast('Backup importato ✅');
+   });
+  }catch(e){toast('File non valido: scegli un backup dell\'app')}
+  event.target.value='';
+ };
+ reader.readAsText(file);
+}
+
+/* ---------- Avvio ---------- */
+function renderAll(){renderHome();renderPrices();renderQuotes();renderJobs();renderClients();renderDocs()}
+renderAll();
+addItemRow();
+</script>
+</body>
+</html>
