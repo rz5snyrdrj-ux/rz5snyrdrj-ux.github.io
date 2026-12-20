@@ -181,6 +181,14 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <h2>Preventivo veloce</h2>
 <p class="sub">Compila in cantiere, salva e manda al cliente su WhatsApp o come PDF.</p>
 <div class="card">
+<h3>🎙️ Preventivo vocale</h3>
+<p class="sub">Tocca il microfono e parla: esempio “Cliente Mario Rossi, a Castelbuono, rifacimento cucina, 6 punti luce, 8 prese, un quadro elettrico e 4 ore di manodopera”. L'app crea la bozza con i prezzi del tuo listino: controllala prima di salvarla o inviarla.</p>
+<button class="btn yellow block" id="voiceBtn" onclick="toggleVoice()">🎙️ Parla e crea la bozza</button>
+<p class="sub" id="voiceStatus" style="margin:10px 0 0">Se il microfono dell'app non parte sul tuo iPhone, tocca il riquadro qui sotto e usa il microfono della tastiera.</p>
+<div class="field" style="margin-top:10px"><label for="voiceText">Testo dettato</label><textarea id="voiceText" placeholder="Qui compare quello che dici. Puoi anche dettarlo con il microfono della tastiera o correggerlo a mano."></textarea></div>
+<button class="btn block" onclick="draftFromVoice()">✨ Crea bozza dal testo</button>
+</div>
+<div class="card">
 <h3>Cliente e lavoro</h3>
 <div class="grid">
 <div class="field"><label for="qClient">Nome cliente *</label><input id="qClient" placeholder="Es. Mario Rossi" autocomplete="name"></div>
@@ -913,6 +921,76 @@ function importBackup(event){
 function renderAll(){renderHome();renderPrices();renderQuotes();renderJobs();renderClients();renderDocs()}
 renderAll();
 addItemRow();
+
+/* ---------- Preventivo vocale ---------- */
+var voiceRec=null,voiceOn=false;
+function toggleVoice(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ var st=document.getElementById('voiceStatus'),btn=document.getElementById('voiceBtn');
+ if(!SR){st.textContent='Microfono diretto non disponibile in questo browser: tocca il riquadro del testo e usa il microfono della tastiera, poi tocca “Crea bozza dal testo”.';document.getElementById('voiceText').focus();return}
+ if(voiceOn&&voiceRec){voiceRec.stop();return}
+ voiceRec=new SR();voiceRec.lang='it-IT';voiceRec.continuous=true;voiceRec.interimResults=true;
+ var finalText='';
+ voiceRec.onstart=function(){voiceOn=true;btn.textContent='⏹️ Ferma e crea la bozza';st.textContent='Sto ascoltando… parla pure, poi tocca Ferma.'};
+ voiceRec.onresult=function(e){var interim='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalText+=e.results[i][0].transcript+' ';else interim+=e.results[i][0].transcript}document.getElementById('voiceText').value=(finalText+interim).trim()};
+ voiceRec.onerror=function(e){st.textContent='Microfono non partito ('+(e.error||'errore')+'): usa il microfono della tastiera nel riquadro del testo.'};
+ voiceRec.onend=function(){voiceOn=false;btn.textContent='🎙️ Parla e crea la bozza';if(document.getElementById('voiceText').value.trim())draftFromVoice();else st.textContent='Non ho sentito niente: riprova oppure detta con il microfono della tastiera.'};
+ try{voiceRec.start()}catch(e){st.textContent='Microfono non partito: usa il microfono della tastiera nel riquadro del testo.'}
+}
+function voiceNum(w){var m={'un':1,'uno':1,'una':1,'due':2,'tre':3,'quattro':4,'cinque':5,'sei':6,'sette':7,'otto':8,'nove':9,'dieci':10,'undici':11,'dodici':12,'quindici':15,'venti':20,'trenta':30};if(m[w]!=null)return m[w];var n=parseFloat(String(w).replace(',','.'));return isNaN(n)?null:n}
+function draftFromVoice(){
+ var text=document.getElementById('voiceText').value.trim();
+ if(!text){toast('Prima detta o scrivi il lavoro');return}
+ var low=' '+text.toLowerCase()+' ';
+ var client=text.match(/cliente\s+([A-ZÀ-Þ][a-zà-ÿ]+(?:\s+[A-ZÀ-Þ][a-zà-ÿ]+){0,2})/);
+ if(client)document.getElementById('qClient').value=client[1].replace(/\s+(a|in|per|con)$/i,'');
+ var place=text.match(/\b(?:a|in)\s+(Castelbuono|Cefalù|Cefalu|Palermo|Isnello|Polizzi(?: Generosa)?|Madonie)\b/i);
+ if(place)document.getElementById('qPlace').value=place[1];
+ document.getElementById('qJob').value=text.charAt(0).toUpperCase()+text.slice(1);
+ document.getElementById('qStatus').value='Bozza';
+ var rules=[
+  ['Punto luce',['punti luce','punto luce','punti luminosi']],
+  ['Presa 16 A',['prese 16','presa 16','prese elettriche','presa elettrica','prese','presa']],
+  ['Presa schuko',['schuko','prese tedesche']],
+  ['Linea dedicata',['linea dedicata','linee dedicate']],
+  ['Quadro elettrico',['quadro elettrico','quadri elettrici','quadro']],
+  ['Interruttore differenziale',['differenziale','differenziali','salvavita']],
+  ['Ora di manodopera',['ore di manodopera','ora di manodopera','ore di lavoro','ora di lavoro','manodopera']],
+  ['Sopralluogo',['sopralluogo']],
+  ['Punto TV / dati',['punto tv','punti tv','punto dati','punti dati','presa tv']],
+  ['Citofono / videocitofono',['videocitofono','citofono']],
+  ['Climatizzatore (installazione)',['climatizzatore','climatizzatori','condizionatore','condizionatori']],
+  ['Pannello fotovoltaico',['pannelli fotovoltaici','pannello fotovoltaico','fotovoltaico']],
+  ['Telecamera videosorveglianza',['telecamere','telecamera','videosorveglianza']],
+  ['Automazione cancello',['automazione cancello','cancello automatico','motore cancello']]
+ ];
+ var found=[];
+ rules.forEach(function(rule){
+  for(var k=0;k<rule[1].length;k++){
+   var syn=rule[1][k],idx=low.indexOf(syn);
+   if(idx<0)continue;
+   var before=low.slice(Math.max(0,idx-28),idx).trim().split(/\s+/);
+   var qty=1;
+   for(var j=before.length-1;j>=0;j--){var n=voiceNum(before[j]);if(n!=null){qty=n;break}}
+   var after=low.slice(idx+syn.length,idx+syn.length+34);
+   var pm=after.match(/(?:a|da|per)\s+(\d+(?:[.,]\d+)?)\s*(?:euro|€)/);
+   var priceItem=db.prices.find(function(x){return x.name===rule[0]});
+   found.push({name:rule[0],qty:qty,price:pm?parseFloat(pm[1].replace(',','.')):(priceItem?priceItem.price:''),priceId:priceItem?priceItem.id:''});
+   break;
+  }
+ });
+ if(found.length){
+  document.getElementById('qItems').innerHTML='';
+  found.forEach(addItemRow);
+  document.getElementById('voiceStatus').textContent='Bozza creata con '+found.length+' voci dal tuo listino. Controlla quantità e prezzi in base al materiale, poi salva.';
+  toast('Bozza preventivo creata ✨');
+ }else{
+  document.getElementById('voiceStatus').textContent='Ho messo il testo nella descrizione, ma non ho riconosciuto voci del listino: aggiungile qui sotto.';
+  toast('Descrizione inserita: aggiungi le voci');
+ }
+ calcQuote();
+ document.getElementById('qItems').scrollIntoView({behavior:'smooth',block:'center'});
+}
 </script>
 </body>
 </html>
