@@ -231,7 +231,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 </div>
 <div class="card">
 <h3>🏷️ Il tuo listino prezzi</h3>
-<p class="sub">Imposta una volta i tuoi prezzi: l'app li ricorda per tutti i preventivi. Lascia vuoto ciò che non usi — nessun prezzo è preimpostato.</p>
+<p class="sub">Prezzi base già inseriti, IVA esclusa e materiale standard: correggili in base al materiale utilizzato. L'app li ricorda per tutti i preventivi.</p>
 <div id="priceList"></div>
 <div class="row" style="margin-top:6px">
 <input id="newPriceName" placeholder="Nuova voce (es. Punto TV)">
@@ -426,7 +426,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 
 <script>
 var KEY='valenzianoElectricAppV1';
-var DEFAULT_PRICES=['Punto luce','Presa 16 A','Presa schuko','Linea dedicata','Quadro elettrico','Interruttore differenziale','Ora di manodopera','Sopralluogo','Punto TV / dati','Citofono / videocitofono','Climatizzatore (installazione)','Pannello fotovoltaico','Telecamera videosorveglianza','Automazione cancello'];
+var DEFAULT_PRICES=[['Punto luce',55],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Sopralluogo',30],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
 var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
 var DOC_FIELDS=[
  ['impresa','Impresa installatrice'],['piva','Partita IVA / iscrizione CCIAA'],['resp','Responsabile tecnico'],
@@ -438,8 +438,8 @@ var editingQuoteId=null;
 
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function load(){
- try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.prices)return d}}catch(e){}
- return {prices:DEFAULT_PRICES.map(function(n){return{id:uid(),name:n,price:''}}),quotes:[],clients:[],jobs:[],docFields:{},docChecks:{}};
+ try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.prices){if(!d.basePricesV1){var base={};DEFAULT_PRICES.forEach(function(x){base[x[0]]=x[1]});d.prices.forEach(function(x){if((x.price===''||x.price==null)&&base[x.name]!=null)x.price=base[x.name]});d.basePricesV1=true;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}return d}}}catch(e){}
+ return {basePricesV1:true,prices:DEFAULT_PRICES.map(function(x){return{id:uid(),name:x[0],price:x[1]}}),quotes:[],clients:[],jobs:[],docFields:{},docChecks:{}};
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Spazio sul telefono esaurito: fai un backup')}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
