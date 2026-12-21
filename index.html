@@ -129,7 +129,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div>
 <h1>Valenziano <span>Electric</span></h1>
 <p>La tua app di lavoro, in tasca.</p>
-<span class="badge">⚡ Solo per Antonio · Versione 21/12 anteprima</span>
+<span class="badge">⚡ Solo per Antonio · Versione 21/12 anteprima e immagini</span>
 </div>
 </header>
 
@@ -439,7 +439,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div id="printArea"></div>
 
 <script>
-var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-anteprima';
+var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-anteprima-immagini';
 var DEFAULT_PRICES=[['Punto luce',55],['Punto luce interrotto',55],['Punto luce deviato',70],['Punto luce invertito',85],['Punto luce a pulsante',60],['Punto luce con relè',75],['Punto luce dimmerabile',95],['Punto luce con sensore di movimento',110],['Punto luce di emergenza',120],['Punto luce esterno IP65',85],['Punto luce LED a incasso',75],['Striscia LED (al metro)',45],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
 var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
 var DOC_FIELDS=[
@@ -1049,8 +1049,17 @@ function buildPrintHtml(q){
  +'<p>Per accettare, rispondi a questo messaggio indicando la proposta scelta. Grazie!</p>'
  +'<div style="display:flex;gap:40px;margin-top:48px"><div style="flex:1;border-top:1px solid #333;padding-top:8px">Valenziano Electric</div><div style="flex:1;border-top:1px solid #333;padding-top:8px">Il cliente (per accettazione)</div></div></div>';
 }
+
+function svgToPng(kind,id){
+ return new Promise(function(res){
+  var html=proposalImg(kind,id);var m=html.match(/src="([^"]+)"/);if(!m){res(null);return}
+  var img=new Image();img.onload=function(){try{var c=document.createElement('canvas');c.width=240;c.height=240;c.getContext('2d').drawImage(img,0,0,240,240);res(c.toDataURL('image/png'))}catch(e){res(null)}};img.onerror=function(){res(null)};img.src=m[1];
+ });
+}
 function makePdfBlob(q){
- return (window.jspdf?Promise.resolve():loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')).then(function(){
+ var imgJobs=[];
+ [['serie',q.series],['citofono',q.citofoni],['clima',q.clima]].forEach(function(pair){(pair[1]||[]).forEach(function(x){imgJobs.push(svgToPng(pair[0],x.id).then(function(png){x._png=png}))})});
+ return Promise.all(imgJobs).then(function(){return window.jspdf?Promise.resolve():loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}).then(function(){
   var pdf=new window.jspdf.jsPDF('p','mm','a4');var y=14;
   function page(){if(y>275){pdf.addPage();y=14}}
   function text(t,x,size,bold){pdf.setFont('helvetica',bold?'bold':'normal');pdf.setFontSize(size||11);var lines=pdf.splitTextToSize(String(t),190-(x||10));lines.forEach(function(l){page();pdf.text(l,x||10,y);y+= (size||11)*0.45})}
@@ -1069,7 +1078,7 @@ function makePdfBlob(q){
   if(q.depAmount>0){text('Acconto: '+eur(q.depAmount),140,11);text('Saldo a fine lavori: '+eur(q.balAmount),140,11)}
   function proposals(title,list){
    if(!list||!list.length)return;y+=6;text(title,10,14,true);
-   list.forEach(function(x){page();pdf.setDrawColor(215,221,232);pdf.roundedRect(10,y-5,190,18,3,3);text(x.label+' - '+x.names,14,11,true);pdf.text('Totale '+eur(x.total)+' IVA inclusa',145,y+2);y+=8});
+   list.forEach(function(x){if(y>255){pdf.addPage();y=14}pdf.setDrawColor(215,221,232);pdf.roundedRect(10,y-5,190,24,3,3);try{if(x._png)pdf.addImage(x._png,'PNG',13,y-3,20,20)}catch(e){}text(x.label,38,12,true);text(x.names,38,10);pdf.text('Totale '+eur(x.total)+' IVA inclusa',145,y+4);y+=14});
   }
   if(q.series&&q.series.length&&q.series[0].points)proposals('1 - Serie civile: scegli la proposta',q.series);
   if(q.citofoni&&q.citofoni.length&&q.citofoni[0].present)proposals('2 - Citofono / videocitofono: scegli la tipologia',q.citofoni);
