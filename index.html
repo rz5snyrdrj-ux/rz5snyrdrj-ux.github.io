@@ -108,7 +108,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 .steps li{counter-increment:s;padding:10px 0 10px 48px;position:relative;line-height:1.5;border-bottom:1px solid var(--line)}
 .steps li:last-child{border-bottom:none}
 .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:#1a1400;font-weight:900;display:grid;place-items:center}
-#printArea{display:none}
+#printArea{display:none;position:fixed;inset:0;z-index:9999;background:#fff;color:#111;overflow:auto;-webkit-overflow-scrolling:touch}
 @media print{
  body{background:#fff;color:#000;padding:0}
  .wrap,nav.tabbar,.modal{position:fixed;inset:0;background:rgba(3,8,18,.72);display:none;place-items:center;z-index:120;padding:20px}.modal.show{display:grid}.modal .box{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:420px;width:100%}.modal p{line-height:1.55;font-size:16.5px;margin:0 0 6px}
@@ -129,7 +129,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div>
 <h1>Valenziano <span>Electric</span></h1>
 <p>La tua app di lavoro, in tasca.</p>
-<span class="badge">⚡ Solo per Antonio · Versione 21/12 anteprima e immagini</span>
+<span class="badge">⚡ Solo per Antonio · Versione 21/12 anteprima visibile</span>
 </div>
 </header>
 
@@ -439,7 +439,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div id="printArea"></div>
 
 <script>
-var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-anteprima-immagini';
+var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-anteprima-visibile';
 var DEFAULT_PRICES=[['Punto luce',55],['Punto luce interrotto',55],['Punto luce deviato',70],['Punto luce invertito',85],['Punto luce a pulsante',60],['Punto luce con relè',75],['Punto luce dimmerabile',95],['Punto luce con sensore di movimento',110],['Punto luce di emergenza',120],['Punto luce esterno IP65',85],['Punto luce LED a incasso',75],['Striscia LED (al metro)',45],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
 var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
 var DOC_FIELDS=[
