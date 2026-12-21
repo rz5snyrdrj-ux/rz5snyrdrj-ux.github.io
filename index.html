@@ -220,7 +220,10 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div class="line"><span>Acconto</span><span id="tDep">0,00 €</span></div>
 <div class="line"><span>Saldo a fine lavori</span><span id="tBal">0,00 €</span></div>
 </div>
-<div class="note blue" style="margin-top:16px"><b>Proposte serie civile per il cliente</b><br><span id="seriesInfo">Si calcolano da sole dai punti del preventivo.</span><div id="seriesList" style="margin-top:10px"></div><small>Supplemento a punto rispetto alla serie base, IVA esclusa. Puoi correggerlo: l'app lo ricorda. Il cliente sceglie la proposta che preferisce.</small></div>
+<div class="note blue" style="margin-top:16px"><b>1 · Serie civile — proposte per il cliente</b><br><span id="seriesInfo">Si calcolano da sole dai punti del preventivo.</span><div id="seriesList" style="margin-top:10px"></div><small>Supplemento a punto rispetto alla serie base, IVA esclusa. Puoi correggerlo: l'app lo ricorda. Il cliente sceglie la proposta che preferisce.</small></div>
+<div class="note blue" style="margin-top:12px"><b>2 · Citofono e videocitofono — proposte separate</b><br><span id="citofonoInfo">Non dipendono dalla serie civile. Aggiungi una voce citofono/videocitofono e le proposte si calcolano da sole.</span><div id="citofonoList" style="margin-top:10px"></div><small>Prezzo installato della tipologia, IVA esclusa, modificabile. Nel totale la tipologia scelta sostituisce la voce citofono già nel preventivo.</small></div>
+<div class="note blue" style="margin-top:12px"><b>3 · Climatizzatori — proposte per il cliente</b><br><span id="climaInfo">Aggiungi una voce climatizzatore e le proposte si calcolano da sole.</span><div id="climaList" style="margin-top:10px"></div><small>Prezzi IVA esclusa, modificabili in base a marca e materiale. Nel totale la scelta sostituisce la voce climatizzatore già nel preventivo.</small></div>
+<div class="note" style="margin-top:12px"><b>Sopralluogo gratuito</b> — non viene addebitato al cliente.</div>
 <div class="btnrow">
 <button class="btn yellow" onclick="saveQuote()">💾 Salva preventivo</button>
 <button class="btn" onclick="newQuote()">Nuovo</button>
@@ -435,7 +438,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 
 <script>
 var KEY='valenzianoElectricAppV1';
-var DEFAULT_PRICES=[['Punto luce',55],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Sopralluogo',30],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
+var DEFAULT_PRICES=[['Punto luce',55],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
 var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
 var DOC_FIELDS=[
  ['impresa','Impresa installatrice'],['piva','Partita IVA / iscrizione CCIAA'],['resp','Responsabile tecnico'],
@@ -447,8 +450,8 @@ var editingQuoteId=null;
 
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function load(){
- try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.prices){if(!d.basePricesV1){var base={};DEFAULT_PRICES.forEach(function(x){base[x[0]]=x[1]});d.prices.forEach(function(x){if((x.price===''||x.price==null)&&base[x.name]!=null)x.price=base[x.name]});d.basePricesV1=true;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}return d}}}catch(e){}
- return {basePricesV1:true,prices:DEFAULT_PRICES.map(function(x){return{id:uid(),name:x[0],price:x[1]}}),quotes:[],clients:[],jobs:[],docFields:{},docChecks:{}};
+ try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.prices){if(!d.noSopralluogoV1){d.prices=d.prices.filter(function(x){return x.name!=='Sopralluogo'});d.noSopralluogoV1=true;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}if(!d.basePricesV1){var base={};DEFAULT_PRICES.forEach(function(x){base[x[0]]=x[1]});d.prices.forEach(function(x){if((x.price===''||x.price==null)&&base[x.name]!=null)x.price=base[x.name]});d.basePricesV1=true;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}return d}}}catch(e){}
+ return {basePricesV1:true,noSopralluogoV1:true,prices:DEFAULT_PRICES.map(function(x){return{id:uid(),name:x[0],price:x[1]}}),quotes:[],clients:[],jobs:[],docFields:{},docChecks:{}};
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Spazio sul telefono esaurito: fai un backup')}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -570,7 +573,7 @@ function currentQuote(){
   job:document.getElementById('qJob').value.trim(),
   status:document.getElementById('qStatus').value,
   items:items,vat:t.vatRate,deposit:t.depRate,
-  series:seriesProposals(items,t.sub,t.vatRate),
+  series:seriesProposals(items,t.sub,t.vatRate),citofoni:citofonoProposals(items,t.sub,t.vatRate),clima:climaProposals(items,t.sub,t.vatRate),
   terms:document.getElementById('qTerms').value.trim(),
   valid:document.getElementById('qValid').value,
   sub:t.sub,vatAmount:t.vat,total:t.total,depAmount:t.dep,balAmount:t.bal,
@@ -640,6 +643,9 @@ function quoteText(q){
  lines.push('','Imponibile: '+eur(q.sub),'IVA '+fmt(q.vat,0)+'%: '+eur(q.vatAmount),'TOTALE: '+eur(q.total));
  if(q.depAmount>0)lines.push('Acconto ('+fmt(q.deposit,0)+'%): '+eur(q.depAmount),'Saldo a fine lavori: '+eur(q.balAmount));
  if(q.series&&q.series.length&&q.series[0].points){lines.push('','PROPOSTE SERIE CIVILE (scegli tu):');q.series.forEach(function(x){lines.push('• '+x.label+' — '+x.names+': totale '+eur(x.total)+' IVA inclusa')});lines.push('Dimmi quale serie preferisci e confermo il preventivo con quella.')}
+ if(q.citofoni&&q.citofoni.length&&q.citofoni[0].present){lines.push('','CITOFONO / VIDEOCITOFONO (scegli tu):');q.citofoni.forEach(function(x){lines.push('• '+x.label+' — '+x.names+': totale '+eur(x.total)+' IVA inclusa')})}
+ if(q.clima&&q.clima.length&&q.clima[0].present){lines.push('','CLIMATIZZATORE (scegli tu):');q.clima.forEach(function(x){lines.push('• '+x.label+' — '+x.names+': totale '+eur(x.total)+' IVA inclusa')})}
+ lines.push('','Sopralluogo gratuito.');
  if(q.terms)lines.push('Condizioni: '+q.terms);
  if(q.valid)lines.push('Validità preventivo: '+q.valid+' giorni');
  lines.push('','Per accettare, rispondi a questo messaggio. Grazie!');
@@ -689,6 +695,9 @@ function printQuote(){
   +'<p class="ptotal">Totale: '+eur(q.total)+'</p>'
   +(q.depAmount>0?'<p style="text-align:right">Acconto ('+fmt(q.deposit,0)+'%): '+eur(q.depAmount)+'<br>Saldo a fine lavori: '+eur(q.balAmount)+'</p>':'')
   +((q.series&&q.series.length&&q.series[0].points)?'<h3>Proposte serie civile — scegli tu</h3><table><tr><th>Proposta</th><th>Serie italiane</th><th>Totale IVA inclusa</th></tr>'+q.series.map(function(x){return '<tr><td>'+esc(x.label)+'</td><td>'+esc(x.names)+'</td><td>'+eur(x.total)+'</td></tr>'}).join('')+'</table>':'')
+  +((q.citofoni&&q.citofoni.length&&q.citofoni[0].present)?'<h3>Citofono / videocitofono — scegli tu</h3><table><tr><th>Tipologia</th><th>Descrizione</th><th>Totale IVA inclusa</th></tr>'+q.citofoni.map(function(x){return '<tr><td>'+esc(x.label)+'</td><td>'+esc(x.names)+'</td><td>'+eur(x.total)+'</td></tr>'}).join('')+'</table>':'')
+  +((q.clima&&q.clima.length&&q.clima[0].present)?'<h3>Climatizzatore — scegli tu</h3><table><tr><th>Scelta</th><th>Descrizione</th><th>Totale IVA inclusa</th></tr>'+q.clima.map(function(x){return '<tr><td>'+esc(x.label)+'</td><td>'+esc(x.names)+'</td><td>'+eur(x.total)+'</td></tr>'}).join('')+'</table>':'')
+  +'<p><b>Sopralluogo gratuito.</b></p>'
   +(q.terms?'<p><b>Condizioni:</b> '+esc(q.terms)+'</p>':'')
   +(q.valid?'<p>Validità del preventivo: '+esc(q.valid)+' giorni.</p>':'')
   +'<div class="sign"><div>Valenziano Electric</div><div>Il cliente (per accettazione)</div></div>';
@@ -935,7 +944,7 @@ var SERIES=[
  {id:'premium',label:'Premium',names:'BTicino Living Now · Vimar Eikon',def:25},
  {id:'lusso',label:'Lusso',names:'BTicino Axolute · Vimar Eikon Evo',def:45}
 ];
-function seriesPoints(items){return items.reduce(function(t,i){return /punto luce|presa|schuko|punto tv|dati|citofono/i.test(i.name)?t+i.qty:t},0)}
+function seriesPoints(items){return items.reduce(function(t,i){return /punto luce|presa|schuko|punto tv|dati/i.test(i.name)?t+i.qty:t},0)}
 function seriesProposals(items,sub,vatRate){
  var pts=seriesPoints(items);if(!db.seriesSupplements)db.seriesSupplements={};
  return SERIES.map(function(x){var sup=db.seriesSupplements[x.id]!=null?num(db.seriesSupplements[x.id]):x.def;var extra=pts*sup;var total=(sub+extra)*(1+vatRate/100);return{id:x.id,label:x.label,names:x.names,supplement:sup,points:pts,extra:extra,total:total}});
@@ -943,13 +952,51 @@ function seriesProposals(items,sub,vatRate){
 function renderSeries(){
  var box=document.getElementById('seriesList');if(!box)return;
  var items=collectItems();var t=quoteTotals(items);var props=seriesProposals(items,t.sub,t.vatRate);
- document.getElementById('seriesInfo').textContent=props[0].points?('Calcolate su '+fmt(props[0].points,props[0].points%1?2:0)+' punti (luce, prese, TV/dati, citofono). Totale preventivo IVA inclusa per ogni scelta:'):'Aggiungi punti luce o prese e le proposte si calcolano da sole.';
+ document.getElementById('seriesInfo').textContent=props[0].points?('Calcolate su '+fmt(props[0].points,props[0].points%1?2:0)+' punti (luce, prese, TV/dati). Totale preventivo IVA inclusa per ogni scelta:'):'Aggiungi punti luce o prese e le proposte si calcolano da sole.';
  if(!box.children.length){
   box.innerHTML=props.map(function(x){return '<div class="row" style="align-items:center;margin:8px 0"><div style="flex:1"><b>'+esc(x.label)+'</b><br><small>'+esc(x.names)+'</small><br><b id="seriesTotal-'+x.id+'"></b></div><label style="font-size:12px">+€/punto<br><input type="number" inputmode="decimal" step="any" min="0" style="width:82px" value="'+x.supplement+'" onchange="setSeriesSupplement(\''+x.id+'\',this.value)"></label></div>'}).join('');
  }
+ renderOptionList('citofonoList','citofonoInfo',citofonoProposals(items,t.sub,t.vatRate),'citofonoPrices','Totale preventivo IVA inclusa per ogni tipologia scelta:','Non dipendono dalla serie civile. Aggiungi una voce citofono/videocitofono e le proposte si calcolano da sole.');
+ renderOptionList('climaList','climaInfo',climaProposals(items,t.sub,t.vatRate),'climaPrices','Totale preventivo IVA inclusa per ogni scelta:','Aggiungi una voce climatizzatore e le proposte si calcolano da sole.');
  props.forEach(function(x){var el=document.getElementById('seriesTotal-'+x.id);if(el)el.textContent='Totale '+eur(x.total)+(x.extra?' (supplemento '+eur(x.extra)+' + IVA)':' (già inclusa nel totale)')});
 }
 function setSeriesSupplement(id,v){if(!db.seriesSupplements)db.seriesSupplements={};db.seriesSupplements[id]=num(v);save();renderSeries();toast('Supplemento serie aggiornato')}
+
+
+/* ---------- Proposte citofoni e climatizzatori ---------- */
+var CITOFONI=[
+ {id:'audio',label:'Citofono audio',names:'Cornetta tradizionale · Urmet / BTicino',def:180},
+ {id:'vivavoce',label:'Citofono audio vivavoce',names:'Senza cornetta · Urmet / BTicino',def:240},
+ {id:'video5',label:'Videocitofono 5″ a colori',names:'Monitor a colori · Urmet / BTicino / Comelit',def:380},
+ {id:'video7',label:'Videocitofono 7″ touch',names:'Schermo grande touch · Urmet / BTicino / Comelit',def:520},
+ {id:'wifi',label:'Videocitofono Wi-Fi smart',names:'Rispondi anche da smartphone con app',def:650},
+ {id:'bifamiliare',label:'Kit bifamiliare / due posti interni',names:'Due unità interne, prezzo da confermare sul posto',def:900}
+];
+var CLIMA=[
+ {id:'solo-installazione',label:'Solo installazione',names:'Climatizzatore fornito dal cliente',def:300},
+ {id:'btu9000',label:'9.000 BTU',names:'Fornito e installato · camera piccola',def:950},
+ {id:'btu12000',label:'12.000 BTU',names:'Fornito e installato · camera / soggiorno',def:1100},
+ {id:'btu18000',label:'18.000 BTU',names:'Fornito e installato · ambiente grande',def:1450},
+ {id:'btu24000',label:'24.000 BTU',names:'Fornito e installato · open space',def:1850},
+ {id:'dual',label:'Dual split',names:'Due unità interne, una esterna · da confermare',def:2100}
+];
+function optionProposals(list,store,items,sub,vatRate,match){
+ var current=items.reduce(function(t,i){return match.test(i.name)?t+i.qty*i.price:t},0);
+ var present=items.some(function(i){return match.test(i.name)});
+ if(!db[store])db[store]={};
+ return list.map(function(x){var price=db[store][x.id]!=null?num(db[store][x.id]):x.def;var total=(sub-current+price)*(1+vatRate/100);return{id:x.id,label:x.label,names:x.names,price:price,present:present,total:total}});
+}
+function renderOptionList(boxId,infoId,props,store,presentText,absentText){
+ var box=document.getElementById(boxId);if(!box)return;
+ document.getElementById(infoId).textContent=props[0].present?presentText:absentText;
+ if(!box.children.length){
+  box.innerHTML=props.map(function(x){return '<div class="row" style="align-items:center;margin:8px 0"><div style="flex:1"><b>'+esc(x.label)+'</b><br><small>'+esc(x.names)+'</small><br><b id="optTotal-'+store+'-'+x.id+'"></b></div><label style="font-size:12px">Prezzo €<br><input type="number" inputmode="decimal" step="any" min="0" style="width:88px" value="'+x.price+'" onchange="setOptionPrice(\''+store+'\',\''+x.id+'\',this.value)"></label></div>'}).join('');
+ }
+ props.forEach(function(x){var el=document.getElementById('optTotal-'+store+'-'+x.id);if(el)el.textContent=x.present?('Totale preventivo '+eur(x.total)+' IVA inclusa'):('Prezzo tipologia '+eur(x.price)+' + IVA')});
+}
+function setOptionPrice(store,id,v){if(!db[store])db[store]={};db[store][id]=num(v);save();renderSeries();toast('Prezzo proposta aggiornato')}
+function citofonoProposals(items,sub,vatRate){return optionProposals(CITOFONI,'citofonoPrices',items,sub,vatRate,/citofono/i)}
+function climaProposals(items,sub,vatRate){return optionProposals(CLIMA,'climaPrices',items,sub,vatRate,/climatizzatore|condizionatore/i)}
 
 /* ---------- Preventivo vocale ---------- */
 var voiceRec=null,voiceOn=false;
@@ -985,7 +1032,6 @@ function draftFromVoice(){
   ['Quadro elettrico',['quadro elettrico','quadri elettrici','quadro']],
   ['Interruttore differenziale',['differenziale','differenziali','salvavita']],
   ['Ora di manodopera',['ore di manodopera','ora di manodopera','ore di lavoro','ora di lavoro','manodopera']],
-  ['Sopralluogo',['sopralluogo']],
   ['Punto TV / dati',['punto tv','punti tv','punto dati','punti dati','presa tv']],
   ['Citofono / videocitofono',['videocitofono','citofono']],
   ['Climatizzatore (installazione)',['climatizzatore','climatizzatori','condizionatore','condizionatori']],
