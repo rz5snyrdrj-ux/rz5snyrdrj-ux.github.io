@@ -129,7 +129,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div>
 <h1>Valenziano <span>Electric</span></h1>
 <p>La tua app di lavoro, in tasca.</p>
-<span class="badge">⚡ Solo per Antonio · Versione 21/12 PDF veloce</span>
+<span class="badge">⚡ Solo per Antonio · Versione 21/12 PDF istantaneo</span>
 </div>
 </header>
 
@@ -439,7 +439,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div id="printArea"></div>
 
 <script>
-var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-pdf-veloce';
+var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-pdf-istantaneo';
 var DEFAULT_PRICES=[['Punto luce',55],['Punto luce interrotto',55],['Punto luce deviato',70],['Punto luce invertito',85],['Punto luce a pulsante',60],['Punto luce con relè',75],['Punto luce dimmerabile',95],['Punto luce con sensore di movimento',110],['Punto luce di emergenza',120],['Punto luce esterno IP65',85],['Punto luce LED a incasso',75],['Striscia LED (al metro)',45],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
 var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
 var DOC_FIELDS=[
@@ -1033,19 +1033,36 @@ function buildPrintHtml(q){
  +'<div style="display:flex;gap:40px;margin-top:48px"><div style="flex:1;border-top:1px solid #333;padding-top:8px">Valenziano Electric</div><div style="flex:1;border-top:1px solid #333;padding-top:8px">Il cliente (per accettazione)</div></div></div>';
 }
 function makePdfBlob(q){
- return Promise.all([
-  window.html2canvas?Promise.resolve():loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),
-  window.jspdf?Promise.resolve():loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')
- ]).then(function(){
-  var holder=document.createElement('div');holder.style.position='fixed';holder.style.left='-10000px';holder.style.top='0';holder.style.width='620px';holder.style.background='#fff';holder.innerHTML=buildPrintHtml(q);document.body.appendChild(holder);
-  return html2canvas(holder,{scale:1.15,useCORS:true,backgroundColor:'#ffffff'}).then(function(canvas){
-   holder.remove();
-   var pdf=new window.jspdf.jsPDF('p','mm','a4');var img=canvas.toDataURL('image/jpeg',0.82);
-   var w=210,h=canvas.height*w/canvas.width;var pos=0;
-   pdf.addImage(img,'JPEG',0,pos,w,h);
-   while(h-pos>297){pos-=297;pdf.addPage();pdf.addImage(img,'JPEG',0,pos,w,h)}
-   return pdf.output('blob');
-  });
+ return (window.jspdf?Promise.resolve():loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')).then(function(){
+  var pdf=new window.jspdf.jsPDF('p','mm','a4');var y=14;
+  function page(){if(y>275){pdf.addPage();y=14}}
+  function text(t,x,size,bold){pdf.setFont('helvetica',bold?'bold':'normal');pdf.setFontSize(size||11);var lines=pdf.splitTextToSize(String(t),190-(x||10));lines.forEach(function(l){page();pdf.text(l,x||10,y);y+= (size||11)*0.45})}
+  var logo=document.querySelector('header .logo');
+  try{if(logo)pdf.addImage(logo.src,'PNG',10,10,28,28)}catch(e){}
+  y=16;text('Valenziano Electric',42,22,true);text('Impianti civili e industriali - Automazioni - Videosorveglianza',42,10);text('Fotovoltaico - Impianti tecnologici - Climatizzazione',42,10);text('Energia - Sicurezza - Innovazione',42,10,true);
+  y=44;pdf.setDrawColor(255,196,0);pdf.setLineWidth(1.2);pdf.line(10,y,200,y);y+=10;
+  text('Preventivo',10,18,true);y+=2;
+  text('Cliente: '+q.client+(q.phone?' - '+q.phone:''),10,11,true);
+  if(q.place)text('Luogo: '+q.place,10,11);
+  text('Data: '+new Date().toLocaleDateString('it-IT'),10,11);
+  if(q.job)text('Lavoro: '+q.job,10,11);
+  y+=4;
+  q.items.forEach(function(i){page();text(i.name,10,11);pdf.text(fmt(i.qty,i.qty%1?2:0)+' x '+eur(i.price),140,y-5);pdf.text(eur(i.qty*i.price),175,y-5)});
+  y+=4;text('Imponibile: '+eur(q.sub),140,11);text('IVA '+fmt(q.vat,0)+'%: '+eur(q.vatAmount),140,11);text('Totale: '+eur(q.total),140,15,true);
+  if(q.depAmount>0){text('Acconto: '+eur(q.depAmount),140,11);text('Saldo a fine lavori: '+eur(q.balAmount),140,11)}
+  function proposals(title,list){
+   if(!list||!list.length)return;y+=6;text(title,10,14,true);
+   list.forEach(function(x){page();pdf.setDrawColor(215,221,232);pdf.roundedRect(10,y-5,190,18,3,3);text(x.label+' - '+x.names,14,11,true);pdf.text('Totale '+eur(x.total)+' IVA inclusa',145,y+2);y+=8});
+  }
+  if(q.series&&q.series.length&&q.series[0].points)proposals('1 - Serie civile: scegli la proposta',q.series);
+  if(q.citofoni&&q.citofoni.length&&q.citofoni[0].present)proposals('2 - Citofono / videocitofono: scegli la tipologia',q.citofoni);
+  if(q.clima&&q.clima.length&&q.clima[0].present)proposals('3 - Climatizzatore: scegli la proposta',q.clima);
+  y+=6;text('Sopralluogo gratuito.',10,11,true);
+  if(q.terms)text('Condizioni: '+q.terms,10,11);
+  if(q.valid)text('Validita del preventivo: '+q.valid+' giorni.',10,11);
+  text('Per accettare, rispondi indicando la proposta scelta. Grazie!',10,11);
+  y+=14;page();pdf.line(10,y,90,y);pdf.line(115,y,200,y);y+=6;text('Valenziano Electric',10,10);pdf.text('Il cliente (per accettazione)',115,y-4.5);
+  return pdf.output('blob');
  });
 }
 function pdfFileName(q){return 'Preventivo-Valenziano-Electric-'+(q.client||'Cliente').replace(/[^a-z0-9]+/gi,'-')+'.pdf'}
@@ -1144,7 +1161,7 @@ document.getElementById('qItems').addEventListener('input',calcQuote);
 document.getElementById('qItems').addEventListener('change',calcQuote);
 calcQuote();
 
-setTimeout(function(){try{loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}catch(e){}},2500);
+setTimeout(function(){try{loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}catch(e){}},2500);
 </script>
 </body>
 </html>
