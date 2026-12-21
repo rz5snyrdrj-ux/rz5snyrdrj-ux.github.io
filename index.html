@@ -129,7 +129,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div>
 <h1>Valenziano <span>Electric</span></h1>
 <p>La tua app di lavoro, in tasca.</p>
-<span class="badge">⚡ Solo per Antonio · Versione 21/12 PDF professionale</span>
+<span class="badge">⚡ Solo per Antonio · Versione 21/12 stabile</span>
 </div>
 </header>
 
@@ -438,7 +438,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div id="printArea"></div>
 
 <script>
-var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-pdf-professionale';
+var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-stabile';
 var DEFAULT_PRICES=[['Punto luce',55],['Punto luce interrotto',55],['Punto luce deviato',70],['Punto luce invertito',85],['Punto luce a pulsante',60],['Punto luce con relè',75],['Punto luce dimmerabile',95],['Punto luce con sensore di movimento',110],['Punto luce di emergenza',120],['Punto luce esterno IP65',85],['Punto luce LED a incasso',75],['Striscia LED (al metro)',45],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
 var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
 var DOC_FIELDS=[
@@ -970,8 +970,9 @@ var CLIMA=[
 function optionProposals(list,store,items,sub,vatRate,match){
  var current=items.reduce(function(t,i){return match.test(i.name)?t+i.qty*i.price:t},0);
  var present=items.some(function(i){return match.test(i.name)});
+ var qty=items.reduce(function(t,i){return match.test(i.name)?t+(num(i.qty)||1):t},0)||1;
  if(!db[store])db[store]={};
- return list.map(function(x){var price=db[store][x.id]!=null?num(db[store][x.id]):x.def;var total=(sub-current+price)*(1+vatRate/100);return{id:x.id,label:x.label,names:x.names,price:price,present:present,total:total}});
+ return list.map(function(x){var price=db[store][x.id]!=null?num(db[store][x.id]):x.def;var total=(sub-current+price*qty)*(1+vatRate/100);return{id:x.id,label:x.label,names:x.names,price:price,present:present,total:total}});
 }
 function renderOptionList(boxId,infoId,props,store,presentText,absentText){
  var box=document.getElementById(boxId);if(!box)return;
@@ -1133,15 +1134,6 @@ document.getElementById('qItems').addEventListener('input',calcQuote);
 document.getElementById('qItems').addEventListener('change',calcQuote);
 calcQuote();
 
-function checkAppUpdate(){
- try{
-  fetch(location.pathname+'?aggiornamento='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
-   var m=t.match(/APP_VERSION='([^']+)'/);
-   if(m&&m[1]!==APP_VERSION&&location.search.indexOf('v='+m[1])<0){location.replace(location.pathname+'?v='+m[1])}
-  }).catch(function(){});
- }catch(e){}
-}
-setTimeout(checkAppUpdate,800);
 </script>
 </body>
 </html>
