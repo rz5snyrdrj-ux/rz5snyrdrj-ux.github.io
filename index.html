@@ -129,7 +129,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div>
 <h1>Valenziano <span>Electric</span></h1>
 <p>La tua app di lavoro, in tasca.</p>
-<span class="badge">⚡ Solo per Antonio · Versione 21/12 marche in dettaglio</span>
+<span class="badge">⚡ Solo per Antonio · Versione 21/12 bozze in Home</span>
 </div>
 </header>
 
@@ -140,6 +140,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div class="stat"><b id="stJobs">0</b><span>Lavori in corso</span></div>
 <div class="stat"><b id="stTotal">0 €</b><span>Valore preventivi aperti</span></div>
 </div>
+<div class="card" style="margin-bottom:14px"><h3>📌 Riprendi bozze e preventivi</h3><p class="sub">Gli ultimi preventivi iniziati, subito qui senza cercare.</p><div id="recentQuotes"></div></div>
 <div style="display:grid;gap:12px">
 <button class="bigbtn primary" onclick="go('preventivo')"><span class="ico">🧾</span><span>Nuovo preventivo<small>Prezzi tuoi salvati, totale e invio WhatsApp</small></span></button>
 <button class="bigbtn" onclick="go('lavori')"><span class="ico">🛠️</span><span>Lavori<small>Stato e checklist di cantiere</small></span></button>
@@ -439,7 +440,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div id="printArea"></div>
 
 <script>
-var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-marche-dettaglio';
+var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-bozze-home';
 var DEFAULT_PRICES=[['Punto luce',55],['Punto luce interrotto',55],['Punto luce deviato',70],['Punto luce invertito',85],['Punto luce a pulsante',60],['Punto luce con relè',75],['Punto luce dimmerabile',95],['Punto luce con sensore di movimento',110],['Punto luce di emergenza',120],['Punto luce esterno IP65',85],['Punto luce LED a incasso',75],['Striscia LED (al metro)',45],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
 var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
 var DOC_FIELDS=[
@@ -480,6 +481,16 @@ function renderHome(){
  document.getElementById('stQuotes').textContent=open.length;
  document.getElementById('stJobs').textContent=db.jobs.filter(function(j){return j.status!=='Completato'}).length;
  document.getElementById('stTotal').textContent=eur(open.reduce(function(s,q){return s+(q.total||0)},0));
+ var recent=document.getElementById('recentQuotes');
+ if(recent){
+  var list=db.quotes.slice().sort(function(a,b){return new Date(b.date||0)-new Date(a.date||0)}).slice(0,8);
+  recent.innerHTML=list.length?list.map(function(q){
+   return '<div class="listitem"><h4>'+esc(q.client||'Cliente')+' · '+eur(q.total||0)+'</h4><p>'+statusPill(q.status||'Bozza')+(q.place?' · '+esc(q.place):'')+(q.job?' · '+esc(q.job):'')+'</p>'
+   +'<div class="btnrow"><button class="btn green" onclick="resumeQuote(\''+q.id+'\')">▶️ Riprendi</button>'
+   +'<button class="btn" onclick="previewSaved(\''+q.id+'\',\'whatsapp\')">💬 Anteprima e invia</button></div></div>';
+  }).join(''):'<div class="empty">Nessuna bozza salvata. Tocca Nuovo preventivo per iniziare.</div>';
+ }
+
  var standalone=(window.navigator.standalone===true)||window.matchMedia('(display-mode: standalone)').matches;
  document.getElementById('standaloneMsg').innerHTML=standalone
   ?'<b style="color:var(--green)">✅ Stai già usando l\'app dalla schermata Home.</b>'
@@ -625,6 +636,7 @@ function newQuote(){
  document.getElementById('qItems').innerHTML='';addItemRow();
  toast('Nuovo preventivo');
 }
+function resumeQuote(id){loadQuote(id);go('preventivo');window.scrollTo(0,0);toast('Bozza ripresa: continua da dove avevi lasciato')}
 function loadQuote(id){
  var q=db.quotes.find(function(x){return x.id===id});if(!q)return;
  editingQuoteId=q.id;
