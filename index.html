@@ -129,7 +129,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div>
 <h1>Valenziano <span>Electric</span></h1>
 <p>La tua app di lavoro, in tasca.</p>
-<span class="badge">⚡ Solo per Antonio · Versione 21/12 stampa</span>
+<span class="badge">⚡ Solo per Antonio · Versione 21/12 PDF veloce</span>
 </div>
 </header>
 
@@ -439,7 +439,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div id="printArea"></div>
 
 <script>
-var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-stampa';
+var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-pdf-veloce';
 var DEFAULT_PRICES=[['Punto luce',55],['Punto luce interrotto',55],['Punto luce deviato',70],['Punto luce invertito',85],['Punto luce a pulsante',60],['Punto luce con relè',75],['Punto luce dimmerabile',95],['Punto luce con sensore di movimento',110],['Punto luce di emergenza',120],['Punto luce esterno IP65',85],['Punto luce LED a incasso',75],['Striscia LED (al metro)',45],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
 var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
 var DOC_FIELDS=[
@@ -1037,10 +1037,10 @@ function makePdfBlob(q){
   window.html2canvas?Promise.resolve():loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),
   window.jspdf?Promise.resolve():loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')
  ]).then(function(){
-  var holder=document.createElement('div');holder.style.position='fixed';holder.style.left='-10000px';holder.style.top='0';holder.style.width='794px';holder.style.background='#fff';holder.innerHTML=buildPrintHtml(q);document.body.appendChild(holder);
-  return html2canvas(holder,{scale:2,useCORS:true,backgroundColor:'#ffffff'}).then(function(canvas){
+  var holder=document.createElement('div');holder.style.position='fixed';holder.style.left='-10000px';holder.style.top='0';holder.style.width='620px';holder.style.background='#fff';holder.innerHTML=buildPrintHtml(q);document.body.appendChild(holder);
+  return html2canvas(holder,{scale:1.15,useCORS:true,backgroundColor:'#ffffff'}).then(function(canvas){
    holder.remove();
-   var pdf=new window.jspdf.jsPDF('p','mm','a4');var img=canvas.toDataURL('image/jpeg',0.92);
+   var pdf=new window.jspdf.jsPDF('p','mm','a4');var img=canvas.toDataURL('image/jpeg',0.82);
    var w=210,h=canvas.height*w/canvas.width;var pos=0;
    pdf.addImage(img,'JPEG',0,pos,w,h);
    while(h-pos>297){pos-=297;pdf.addPage();pdf.addImage(img,'JPEG',0,pos,w,h)}
@@ -1050,7 +1050,7 @@ function makePdfBlob(q){
 }
 function pdfFileName(q){return 'Preventivo-Valenziano-Electric-'+(q.client||'Cliente').replace(/[^a-z0-9]+/gi,'-')+'.pdf'}
 function shareOrSavePdf(q){
- toast('Creo il PDF professionale…');
+ toast('Creo il PDF, qualche secondo…');
  return makePdfBlob(q).then(function(blob){
   var file=new File([blob],pdfFileName(q),{type:'application/pdf'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){
@@ -1144,6 +1144,7 @@ document.getElementById('qItems').addEventListener('input',calcQuote);
 document.getElementById('qItems').addEventListener('change',calcQuote);
 calcQuote();
 
+setTimeout(function(){try{loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}catch(e){}},2500);
 </script>
 </body>
 </html>
