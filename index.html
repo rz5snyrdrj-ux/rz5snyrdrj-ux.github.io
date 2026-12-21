@@ -599,12 +599,12 @@ function currentQuote(){
 }
 function saveQuote(){
  var q=currentQuote();
- if(!q.client){toast('Inserisci il nome del cliente');document.getElementById('qClient').focus();return}
+ if(!q.client)q.client='Cliente';
  if(!q.items.length){toast('Aggiungi almeno una voce');return}
  var idx=db.quotes.findIndex(function(x){return x.id===q.id});
  if(idx>=0)db.quotes[idx]=q;else db.quotes.unshift(q);
  editingQuoteId=q.id;save();renderQuotes();renderHome();
- toast('Preventivo salvato ✅');
+ toast('Preventivo salvato ✅');document.getElementById('quoteList').scrollIntoView({behavior:'smooth',block:'center'});
 }
 function newQuote(){
  editingQuoteId=null;
@@ -681,22 +681,19 @@ function fallbackCopy(text,msg){
  ta.remove();
 }
 function copyQuoteText(){
- var q=currentQuote();
- if(!q.client){toast('Inserisci il nome del cliente');return}
+ var q=currentQuote();if(!q.client)q.client='Cliente';
  copyText(quoteText(q),'Testo preventivo copiato 📋');
 }
 function sendWhatsApp(){
- var q=currentQuote();
- if(!q.client){toast('Inserisci il nome del cliente');return}
+ var q=currentQuote();if(!q.client)q.client='Cliente';
  var digits=q.phone.replace(/\D/g,'');
  if(digits.length===10&&digits.charAt(0)==='3')digits='39'+digits;
  var url=digits?'https://wa.me/'+digits+'?text='+encodeURIComponent(quoteText(q))
                :'https://wa.me/?text='+encodeURIComponent(quoteText(q));
- window.open(url,'_blank');
+ window.location.href=url;
 }
 function printQuote(){
- var q=currentQuote();
- if(!q.client){toast('Inserisci il nome del cliente');return}
+ var q=currentQuote();if(!q.client)q.client='Cliente';
  var rows=q.items.map(function(i){
   return '<tr><td>'+esc(i.name)+'</td><td>'+fmt(i.qty,i.qty%1?2:0)+'</td><td>'+eur(i.price)+'</td><td>'+eur(i.qty*i.price)+'</td></tr>';
  }).join('');
@@ -719,8 +716,12 @@ function printQuote(){
   +(q.terms?'<p><b>Condizioni:</b> '+esc(q.terms)+'</p>':'')
   +(q.valid?'<p>Validità del preventivo: '+esc(q.valid)+' giorni.</p>':'')
   +'<div class="sign"><div>Valenziano Electric</div><div>Il cliente (per accettazione)</div></div>';
- window.print();
+ var pa=document.getElementById('printArea');pa.style.display='block';pa.style.position='fixed';pa.style.inset='0';pa.style.overflow='auto';pa.style.background='#fff';pa.style.color='#111';pa.style.zIndex='9999';pa.style.padding='24px';
+ pa.innerHTML='<button onclick="closePrintPreview()" style="float:right;padding:12px 16px;border-radius:12px;border:0;background:#ffc400;font-weight:900">Chiudi</button><p style="font-family:sans-serif"><b>Per salvare il PDF:</b> tocca Condividi e poi Stampa, oppure Salva su File se compare. Se si apre la stampa, allarga l\'anteprima con due dita e condividila come PDF.</p><hr>'+pa.innerHTML;
+ pa.scrollTop=0;
+ try{setTimeout(function(){window.print()},350)}catch(e){}
 }
+function closePrintPreview(){var pa=document.getElementById('printArea');pa.style.display='none';pa.innerHTML=''}
 
 /* ---------- Lavori ---------- */
 function addJob(){
