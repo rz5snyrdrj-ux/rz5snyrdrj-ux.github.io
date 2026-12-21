@@ -533,9 +533,9 @@ function addItemRow(item){
  item=item||{name:'',qty:1,price:'',priceId:''};
  var div=document.createElement('div');div.className='itemrow';
  div.innerHTML='<div><select class="itSel" aria-label="Voce dal listino">'+itemOptions(item.priceId)+'</select>'
-  +'<input class="itName" style="margin-top:6px" placeholder="Descrizione: si compila scegliendo la voce" value="'+esc(item.name)+'"></div>'
-  +'<input class="itQty" type="number" inputmode="decimal" step="any" min="0" value="'+esc(item.qty)+'" aria-label="Quantità">'
-  +'<input class="itPrice" type="number" inputmode="decimal" step="any" min="0" placeholder="0,00" value="'+esc(item.price)+'" aria-label="Prezzo unitario">'
+  +'<input class="itName" style="margin-top:6px" placeholder="Descrizione: si compila scegliendo la voce" value="'+esc(item.name)+'" oninput="calcQuote()"><div class="itTotal" style="font-size:13px;color:var(--yellow);font-weight:800;margin-top:5px"></div></div>'
+  +'<input class="itQty" type="number" inputmode="decimal" step="any" min="0" value="'+esc(item.qty)+'" aria-label="Quantità" oninput="calcQuote()" onchange="calcQuote()" onkeyup="calcQuote()">'
+  +'<input class="itPrice" type="number" inputmode="decimal" step="any" min="0" placeholder="0,00" value="'+esc(item.price)+'" aria-label="Prezzo unitario" oninput="calcQuote()" onchange="calcQuote()" onkeyup="calcQuote()">'
   +'<button class="iconbtn" aria-label="Rimuovi voce">✕</button>';
  var sel=div.querySelector('.itSel');
  var apply=function(){applyPriceSelection(sel)};
@@ -569,13 +569,17 @@ function quoteTotals(items){
  return{sub:sub,vat:vat,vatRate:vatRate,total:total,dep:dep,depRate:depRate,bal:total-dep};
 }
 function calcQuote(){
+ document.querySelectorAll('#qItems .itemrow').forEach(function(row){
+  var q=num(row.querySelector('.itQty').value),pr=num(row.querySelector('.itPrice').value),el=row.querySelector('.itTotal');
+  if(el)el.textContent=(q&&pr)?(fmt(q,q%1?2:0)+' × '+eur(pr)+' = '+eur(q*pr)):'';
+ });
  var t=quoteTotals(collectItems());
  document.getElementById('tSub').textContent=eur(t.sub);
  document.getElementById('tVat').textContent=eur(t.vat);
  document.getElementById('tTotal').textContent=eur(t.total);
  document.getElementById('tDep').textContent=eur(t.dep);
  document.getElementById('tBal').textContent=eur(t.bal);
- renderSeries();
+ try{renderSeries()}catch(e){}
  return t;
 }
 function currentQuote(){
@@ -1080,6 +1084,9 @@ function draftFromVoice(){
  calcQuote();
  document.getElementById('qItems').scrollIntoView({behavior:'smooth',block:'center'});
 }
+document.getElementById('qItems').addEventListener('input',calcQuote);
+document.getElementById('qItems').addEventListener('change',calcQuote);
+calcQuote();
 </script>
 </body>
 </html>
