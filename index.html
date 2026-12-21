@@ -220,6 +220,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div class="line"><span>Acconto</span><span id="tDep">0,00 €</span></div>
 <div class="line"><span>Saldo a fine lavori</span><span id="tBal">0,00 €</span></div>
 </div>
+<div class="note blue" style="margin-top:16px"><b>Proposte serie civile per il cliente</b><br><span id="seriesInfo">Si calcolano da sole dai punti del preventivo.</span><div id="seriesList" style="margin-top:10px"></div><small>Supplemento a punto rispetto alla serie base, IVA esclusa. Puoi correggerlo: l'app lo ricorda. Il cliente sceglie la proposta che preferisce.</small></div>
 <div class="btnrow">
 <button class="btn yellow" onclick="saveQuote()">💾 Salva preventivo</button>
 <button class="btn" onclick="newQuote()">Nuovo</button>
@@ -557,6 +558,7 @@ function calcQuote(){
  document.getElementById('tTotal').textContent=eur(t.total);
  document.getElementById('tDep').textContent=eur(t.dep);
  document.getElementById('tBal').textContent=eur(t.bal);
+ renderSeries();
  return t;
 }
 function currentQuote(){
@@ -568,6 +570,7 @@ function currentQuote(){
   job:document.getElementById('qJob').value.trim(),
   status:document.getElementById('qStatus').value,
   items:items,vat:t.vatRate,deposit:t.depRate,
+  series:seriesProposals(items,t.sub,t.vatRate),
   terms:document.getElementById('qTerms').value.trim(),
   valid:document.getElementById('qValid').value,
   sub:t.sub,vatAmount:t.vat,total:t.total,depAmount:t.dep,balAmount:t.bal,
@@ -636,6 +639,7 @@ function quoteText(q){
  q.items.forEach(function(i){lines.push('• '+i.name+' — '+fmt(i.qty,i.qty%1?2:0)+' × '+eur(i.price)+' = '+eur(i.qty*i.price))});
  lines.push('','Imponibile: '+eur(q.sub),'IVA '+fmt(q.vat,0)+'%: '+eur(q.vatAmount),'TOTALE: '+eur(q.total));
  if(q.depAmount>0)lines.push('Acconto ('+fmt(q.deposit,0)+'%): '+eur(q.depAmount),'Saldo a fine lavori: '+eur(q.balAmount));
+ if(q.series&&q.series.length&&q.series[0].points){lines.push('','PROPOSTE SERIE CIVILE (scegli tu):');q.series.forEach(function(x){lines.push('• '+x.label+' — '+x.names+': totale '+eur(x.total)+' IVA inclusa')});lines.push('Dimmi quale serie preferisci e confermo il preventivo con quella.')}
  if(q.terms)lines.push('Condizioni: '+q.terms);
  if(q.valid)lines.push('Validità preventivo: '+q.valid+' giorni');
  lines.push('','Per accettare, rispondi a questo messaggio. Grazie!');
@@ -684,6 +688,7 @@ function printQuote(){
   +'<p style="text-align:right">Imponibile: '+eur(q.sub)+'<br>IVA '+fmt(q.vat,0)+'%: '+eur(q.vatAmount)+'</p>'
   +'<p class="ptotal">Totale: '+eur(q.total)+'</p>'
   +(q.depAmount>0?'<p style="text-align:right">Acconto ('+fmt(q.deposit,0)+'%): '+eur(q.depAmount)+'<br>Saldo a fine lavori: '+eur(q.balAmount)+'</p>':'')
+  +((q.series&&q.series.length&&q.series[0].points)?'<h3>Proposte serie civile — scegli tu</h3><table><tr><th>Proposta</th><th>Serie italiane</th><th>Totale IVA inclusa</th></tr>'+q.series.map(function(x){return '<tr><td>'+esc(x.label)+'</td><td>'+esc(x.names)+'</td><td>'+eur(x.total)+'</td></tr>'}).join('')+'</table>':'')
   +(q.terms?'<p><b>Condizioni:</b> '+esc(q.terms)+'</p>':'')
   +(q.valid?'<p>Validità del preventivo: '+esc(q.valid)+' giorni.</p>':'')
   +'<div class="sign"><div>Valenziano Electric</div><div>Il cliente (per accettazione)</div></div>';
@@ -921,6 +926,30 @@ function importBackup(event){
 function renderAll(){renderHome();renderPrices();renderQuotes();renderJobs();renderClients();renderDocs()}
 renderAll();
 addItemRow();
+
+
+/* ---------- Proposte serie civile ---------- */
+var SERIES=[
+ {id:'base',label:'Base inclusa',names:'BTicino Matix · Vimar Plana · Gewiss Chorus',def:0},
+ {id:'media',label:'Design',names:'BTicino Livinglight · Vimar Arké · Gewiss Chorus satinato',def:12},
+ {id:'premium',label:'Premium',names:'BTicino Living Now · Vimar Eikon',def:25},
+ {id:'lusso',label:'Lusso',names:'BTicino Axolute · Vimar Eikon Evo',def:45}
+];
+function seriesPoints(items){return items.reduce(function(t,i){return /punto luce|presa|schuko|punto tv|dati|citofono/i.test(i.name)?t+i.qty:t},0)}
+function seriesProposals(items,sub,vatRate){
+ var pts=seriesPoints(items);if(!db.seriesSupplements)db.seriesSupplements={};
+ return SERIES.map(function(x){var sup=db.seriesSupplements[x.id]!=null?num(db.seriesSupplements[x.id]):x.def;var extra=pts*sup;var total=(sub+extra)*(1+vatRate/100);return{id:x.id,label:x.label,names:x.names,supplement:sup,points:pts,extra:extra,total:total}});
+}
+function renderSeries(){
+ var box=document.getElementById('seriesList');if(!box)return;
+ var items=collectItems();var t=quoteTotals(items);var props=seriesProposals(items,t.sub,t.vatRate);
+ document.getElementById('seriesInfo').textContent=props[0].points?('Calcolate su '+fmt(props[0].points,props[0].points%1?2:0)+' punti (luce, prese, TV/dati, citofono). Totale preventivo IVA inclusa per ogni scelta:'):'Aggiungi punti luce o prese e le proposte si calcolano da sole.';
+ if(!box.children.length){
+  box.innerHTML=props.map(function(x){return '<div class="row" style="align-items:center;margin:8px 0"><div style="flex:1"><b>'+esc(x.label)+'</b><br><small>'+esc(x.names)+'</small><br><b id="seriesTotal-'+x.id+'"></b></div><label style="font-size:12px">+€/punto<br><input type="number" inputmode="decimal" step="any" min="0" style="width:82px" value="'+x.supplement+'" onchange="setSeriesSupplement(\''+x.id+'\',this.value)"></label></div>'}).join('');
+ }
+ props.forEach(function(x){var el=document.getElementById('seriesTotal-'+x.id);if(el)el.textContent='Totale '+eur(x.total)+(x.extra?' (supplemento '+eur(x.extra)+' + IVA)':' (già inclusa nel totale)')});
+}
+function setSeriesSupplement(id,v){if(!db.seriesSupplements)db.seriesSupplements={};db.seriesSupplements[id]=num(v);save();renderSeries();toast('Supplemento serie aggiornato')}
 
 /* ---------- Preventivo vocale ---------- */
 var voiceRec=null,voiceOn=false;
