@@ -129,7 +129,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div>
 <h1>Valenziano <span>Electric</span></h1>
 <p>La tua app di lavoro, in tasca.</p>
-<span class="badge">⚡ Solo per Antonio · Versione 21/12 PDF istantaneo</span>
+<span class="badge">⚡ Solo per Antonio · Versione 21/12 anteprima</span>
 </div>
 </header>
 
@@ -230,12 +230,12 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <button class="btn" onclick="newQuote()">Nuovo</button>
 </div>
 <div class="btnrow">
-<button class="btn green" onclick="sendWhatsApp()">💬 Invia PDF su WhatsApp</button>
+<button class="btn green" onclick="previewQuote('whatsapp')">💬 Invia PDF su WhatsApp</button>
 <button class="btn" onclick="copyQuoteText()">📋 Copia testo</button>
 </div>
 <div class="btnrow">
-<button class="btn block" onclick="printQuote()">📄 Salva / Condividi PDF professionale</button>
-<button class="btn block" onclick="printOnly()">🖨️ Stampa preventivo</button>
+<button class="btn block" onclick="previewQuote('pdf')">📄 Salva / Condividi PDF professionale</button>
+<button class="btn block" onclick="previewQuote('print')">🖨️ Stampa preventivo</button>
 </div>
 <p class="sub" style="margin:12px 0 0;font-size:13.5px">Il PDF include logo Valenziano Electric, voci, totali e immagini delle proposte. Con “Invia PDF su WhatsApp” scegli WhatsApp dalla condivisione iPhone.</p>
 </div>
@@ -439,7 +439,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div id="printArea"></div>
 
 <script>
-var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-pdf-istantaneo';
+var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-anteprima';
 var DEFAULT_PRICES=[['Punto luce',55],['Punto luce interrotto',55],['Punto luce deviato',70],['Punto luce invertito',85],['Punto luce a pulsante',60],['Punto luce con relè',75],['Punto luce dimmerabile',95],['Punto luce con sensore di movimento',110],['Punto luce di emergenza',120],['Punto luce esterno IP65',85],['Punto luce LED a incasso',75],['Striscia LED (al metro)',45],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
 var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
 var DOC_FIELDS=[
@@ -705,6 +705,23 @@ function sendWhatsApp(){
  shareOrSavePdf(q);
 }
 
+
+var pendingPreviewAction='pdf';
+function previewQuote(action){
+ pendingPreviewAction=action;
+ var q=currentQuote();if(!q.client)q.client='Cliente';
+ var area=document.getElementById('printArea');
+ var label=action==='whatsapp'?'✅ Approva e invia PDF su WhatsApp':(action==='print'?'✅ Approva e stampa':'✅ Approva e crea PDF');
+ area.innerHTML='<div style="position:sticky;top:0;background:#111;padding:12px;display:flex;gap:10px;flex-wrap:wrap;z-index:5"><button class="btn green" onclick="approvePreview()">'+label+'</button><button class="btn" onclick="closePrintPreview()">✕ Chiudi anteprima</button></div>'
+ +'<p style="padding:12px 16px 0;font-weight:900">Anteprima preventivo — controlla logo, voci, immagini delle proposte e totali prima di approvare.</p>'
+ +buildPrintHtml(q);
+ area.style.display='block';window.scrollTo(0,0);
+}
+function approvePreview(){
+ var q=currentQuote();if(!q.client)q.client='Cliente';
+ if(pendingPreviewAction==='print'){setTimeout(function(){try{window.print()}catch(e){}},300);return}
+ closePrintPreview();shareOrSavePdf(q);
+}
 function printOnly(){
  var q=currentQuote();if(!q.client)q.client='Cliente';
  var area=document.getElementById('printArea');
