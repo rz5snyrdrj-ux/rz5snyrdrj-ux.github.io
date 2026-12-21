@@ -514,19 +514,33 @@ function itemOptions(selected){
  });
  return opts;
 }
+
+function applyPriceSelection(sel){
+ var row=sel.closest('.itemrow');if(!row)return;
+ var p=db.prices.find(function(x){return x.id===sel.value});
+ if(p){
+  row.querySelector('.itName').value=p.name;
+  if(p.price!==''&&p.price!=null)row.querySelector('.itPrice').value=p.price;
+  var qty=row.querySelector('.itQty');if(!qty.value)qty.value=1;
+  toast(p.name+' · '+eur(num(p.price))+' — cambia solo la quantità');
+ }else{
+  row.querySelector('.itName').value='';
+  row.querySelector('.itPrice').value='';
+ }
+ calcQuote();
+}
 function addItemRow(item){
  item=item||{name:'',qty:1,price:'',priceId:''};
  var div=document.createElement('div');div.className='itemrow';
  div.innerHTML='<div><select class="itSel" aria-label="Voce dal listino">'+itemOptions(item.priceId)+'</select>'
-  +'<input class="itName" style="margin-top:6px" placeholder="Descrizione voce" value="'+esc(item.name)+'"></div>'
+  +'<input class="itName" style="margin-top:6px" placeholder="Descrizione: si compila scegliendo la voce" value="'+esc(item.name)+'"></div>'
   +'<input class="itQty" type="number" inputmode="decimal" step="any" min="0" value="'+esc(item.qty)+'" aria-label="Quantità">'
   +'<input class="itPrice" type="number" inputmode="decimal" step="any" min="0" placeholder="0,00" value="'+esc(item.price)+'" aria-label="Prezzo unitario">'
   +'<button class="iconbtn" aria-label="Rimuovi voce">✕</button>';
- div.querySelector('.itSel').addEventListener('change',function(){
-  var p=db.prices.find(function(x){return x.id===this.value});
-  if(p){div.querySelector('.itName').value=p.name;if(p.price!==''&&p.price!=null)div.querySelector('.itPrice').value=p.price;else toast('Prezzo da impostare nel listino')}
-  calcQuote();
- });
+ var sel=div.querySelector('.itSel');
+ var apply=function(){applyPriceSelection(sel)};
+ sel.addEventListener('change',apply);
+ sel.addEventListener('input',apply);
  div.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calcQuote)});
  div.querySelector('.iconbtn').addEventListener('click',function(){div.remove();calcQuote()});
  document.getElementById('qItems').appendChild(div);
