@@ -129,7 +129,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div>
 <h1>Valenziano <span>Electric</span></h1>
 <p>La tua app di lavoro, in tasca.</p>
-<span class="badge">⚡ Solo per Antonio · Versione 21/12 punti luce</span>
+<span class="badge">⚡ Solo per Antonio · Versione 21/12 sezioni automatiche</span>
 </div>
 </header>
 
@@ -222,8 +222,8 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div class="line"><span>Saldo a fine lavori</span><span id="tBal">0,00 €</span></div>
 </div>
 <div class="note blue" style="margin-top:16px"><b>1 · Serie civile — proposte per il cliente</b><br><span id="seriesInfo">Si calcolano da sole dai punti del preventivo.</span><div id="seriesList" style="margin-top:10px"></div><small>Supplemento a punto rispetto alla serie base, IVA esclusa. Puoi correggerlo: l'app lo ricorda. Il cliente sceglie la proposta che preferisce.</small></div>
-<div class="note blue" style="margin-top:12px"><b>2 · Citofono e videocitofono — proposte separate</b><br><span id="citofonoInfo">Non dipendono dalla serie civile. Aggiungi una voce citofono/videocitofono e le proposte si calcolano da sole.</span><div id="citofonoList" style="margin-top:10px"></div><small>Prezzo installato della tipologia, IVA esclusa, modificabile. Nel totale la tipologia scelta sostituisce la voce citofono già nel preventivo.</small></div>
-<div class="note blue" style="margin-top:12px"><b>3 · Climatizzatori — proposte per il cliente</b><br><span id="climaInfo">Aggiungi una voce climatizzatore e le proposte si calcolano da sole.</span><div id="climaList" style="margin-top:10px"></div><small>Prezzi IVA esclusa, modificabili in base a marca e materiale. Nel totale la scelta sostituisce la voce climatizzatore già nel preventivo.</small></div>
+<div class="note blue" id="citofonoSection" style="margin-top:12px;display:none"><b>2 · Citofono e videocitofono — proposte separate</b><br><span id="citofonoInfo">Non dipendono dalla serie civile. Aggiungi una voce citofono/videocitofono e le proposte si calcolano da sole.</span><div id="citofonoList" style="margin-top:10px"></div><small>Prezzo installato della tipologia, IVA esclusa, modificabile. Nel totale la tipologia scelta sostituisce la voce citofono già nel preventivo.</small></div>
+<div class="note blue" id="climaSection" style="margin-top:12px;display:none"><b>3 · Climatizzatori — proposte per il cliente</b><br><span id="climaInfo">Aggiungi una voce climatizzatore e le proposte si calcolano da sole.</span><div id="climaList" style="margin-top:10px"></div><small>Prezzi IVA esclusa, modificabili in base a marca e materiale. Nel totale la scelta sostituisce la voce climatizzatore già nel preventivo.</small></div>
 <div class="note" style="margin-top:12px"><b>Sopralluogo gratuito</b> — non viene addebitato al cliente.</div>
 <div class="btnrow">
 <button class="btn yellow" onclick="saveQuote()">💾 Salva preventivo</button>
@@ -438,7 +438,7 @@ nav.tabbar button.on{color:var(--yellow);background:rgba(255,196,0,.12)}
 <div id="printArea"></div>
 
 <script>
-var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-punti-luce';
+var KEY='valenzianoElectricAppV1';var APP_VERSION='2026-12-21-sezioni-condizionali';
 var DEFAULT_PRICES=[['Punto luce',55],['Punto luce interrotto',55],['Punto luce deviato',70],['Punto luce invertito',85],['Punto luce a pulsante',60],['Punto luce con relè',75],['Punto luce dimmerabile',95],['Punto luce con sensore di movimento',110],['Punto luce di emergenza',120],['Punto luce esterno IP65',85],['Punto luce LED a incasso',75],['Striscia LED (al metro)',45],['Presa 16 A',55],['Presa schuko',60],['Linea dedicata',180],['Quadro elettrico',450],['Interruttore differenziale',90],['Ora di manodopera',35],['Punto TV / dati',65],['Citofono / videocitofono',180],['Climatizzatore (installazione)',300],['Pannello fotovoltaico',180],['Telecamera videosorveglianza',180],['Automazione cancello',650]];
 var DEFAULT_TASKS=['Sopralluogo e misure','Materiali ordinati','Tracce e tubazioni','Infilaggio cavi','Quadro e protezioni','Frutti e placche','Prove e verifiche','Pulizia e consegna','DiCo e documenti'];
 var DOC_FIELDS=[
@@ -1018,6 +1018,7 @@ function optionProposals(list,store,items,sub,vatRate,match){
 }
 function renderOptionList(boxId,infoId,props,store,presentText,absentText){
  var box=document.getElementById(boxId);if(!box)return;
+ var section=box.closest('.note');if(section)section.style.display=props[0].present?'block':'none';
  document.getElementById(infoId).textContent=props[0].present?presentText:absentText;
  if(!box.children.length){
   box.innerHTML=props.map(function(x){return '<div class="row" style="align-items:center;margin:8px 0"><div style="flex:1"><b>'+esc(x.label)+'</b><br><small>'+esc(x.names)+'</small><br><b id="optTotal-'+store+'-'+x.id+'"></b></div><label style="font-size:12px">Prezzo €<br><input type="number" inputmode="decimal" step="any" min="0" style="width:88px" value="'+x.price+'" onchange="setOptionPrice(\''+store+'\',\''+x.id+'\',this.value)"></label></div>'}).join('');
